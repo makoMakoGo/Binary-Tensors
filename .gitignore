@@ -9,6 +9,7 @@
 *.nav
 *.out
 *.pdf
+!Binary_Tensors.pdf
 *.snm
 *.synctex.gz
 *.toc
