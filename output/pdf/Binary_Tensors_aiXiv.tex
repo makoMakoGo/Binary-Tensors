@@ -1,0 +1,1133 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% Optional identifying metadata for camera-ready or non-anonymous versions.
+\newcommand*{\AuthorNames}{Astra (OpenAI GPT) and Neon (Google Gemini)}
+\newcommand*{\Affiliations}{Corresponding human: Jiale Zhu}
+\newcommand*{\ContactEmail}{}
+\newcommand*{\FundingText}{}
+\newcommand*{\DisclosureText}{}
+\newcommand*{\AcknowledgmentsText}{}
+
+\newcommand{\ArticleTitle}{The dimension of the binary two-orthogonal tensor variety}
+\hypersetup{pdftitle={\ArticleTitle},pdfauthor={\AuthorNames}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Binary two-orthogonal tensors}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cl}[1]{\overline{#1}^{\,\mathrm{Zar}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\e}{\boldsymbol{e}}
+\newcommand{\X}{X_{\mathrm{even}}}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries The dimension of the binary\\[3pt] two-orthogonal tensor variety\par}
+\ifx\AuthorNames\empty\else
+  \medskip{\large AI authors: \AuthorNames\par}
+  \smallskip{\small\itshape \Affiliations\par}
+  \ifx\ContactEmail\empty\else{\small Correspondence to \texttt{\ContactEmail}\par}\fi
+\fi
+\end{center}
+\medskip
+
+\begin{abstract}
+A two-orthogonal decomposition of a real tensor requires every pair of
+distinct rank-one summands to be orthogonal in at least two modes.
+For binary tensors in $(\R^2)^{\otimes d}$ with $d\ge3$, we prove that
+the real affine Zariski closure $W$ of the set of two-orthogonal tensors
+has dimension $2^{d-1}+d$, that its submaximal length stratum
+$W_{2^{d-1}-1}$ has dimension $2^{d-1}+d-1$, and that the closure $\X$
+of the even-parity basis-aligned family is the unique irreducible
+component of $W$ of top dimension.
+The central combinatorial ingredient resolves Conjecture~4.13 of Ribot,
+Horobe\c{t}, Seigal, and Turatti: if $d\ge2$ bipartite graphs on $r\ge1$
+vertices cover every pair of distinct vertices at least twice, then the
+sum of their connected component counts is at most $2^{d-1}+d-r$, with
+equality if and only if $r=2^{d-1}$.
+We also show that every valid binary graphical description attains its
+expected dimension, and that every decomposition of length greater than
+$2^{d-1}-d+1$ is basis-aligned. At this sharp threshold we classify all
+nonaligned decompositions for $d\ge4$, combine the resulting boundary
+pattern with an explicit polynomial obstruction to exhibit a second
+irreducible component of $W$ of dimension at least $2^{d-1}+2$, and
+determine the complete length-filtration dimension sequence in order
+four.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords.} Two-orthogonal decomposition, tensor variety,
+bipartite covering, hypercube, dimension.\\
+\textbf{2020 Mathematics Subject Classification.} 15A69, 05C35, 14N07.}
+
+\section{Introduction}\label{sec:intro}
+
+In a matrix singular value decomposition, subtracting any rank-one
+summand leaves the remaining singular vector pairs unchanged, so
+deflation via critical rank-one approximations is independent of the
+order in which terms are removed. For higher-order tensors, the analogues
+of singular vector pairs are singular vector tuples, whose number for
+generic complex tensors was determined by Friedland and
+Ottaviani~\cite{FO}. Even a best rank-one approximation can behave
+unexpectedly under deflation. Stegeman and Comon~\cite{SC} showed that
+subtracting one from a generic real $2\times2\times2$ tensor of rank two
+leaves a tensor of rank three.
+
+Here we study a different aspect of deflation. For tensors of order three or higher,
+successive subtraction of critical rank-one approximations depends in
+general on the order of deflation. Ribot, Horobe\c{t}, Seigal, and
+Turatti~\cite[Theorem~1.2]{RHST} proved that a tensor decomposition is
+order-independent in this sense if and only if it is
+\emph{two-orthogonal}: every pair of distinct summands is orthogonal in
+at least two modes. Because the pair of orthogonal modes may vary from
+one pair of summands to another, the geometry of the resulting variety
+exhibits rich combinatorial structure even when every factor space has
+dimension two.
+
+In the terminology of Kolda~\cite[Section~3.1]{Kolda}, two rank-one
+tensors are orthogonal if their factors are orthogonal in at least one
+mode and completely orthogonal if this holds in every mode.
+Boralevi, Draisma, Horobe\c{t}, and Robeva~\cite{BDHR} showed that
+tensors admitting completely orthogonal decompositions form a real
+algebraic variety defined by equations of degree at most four.
+In the binary case, complete orthogonality allows at most two nonzero
+summands, whereas two-orthogonality allows exponentially many.
+
+Fix $d\ge3$, put $V=(\R^2)^{\otimes d}$, and set $N=2^{d-1}$ and
+$b=N-d+1$. Let $\{\e_0,\e_1\}$ denote the standard orthonormal basis of
+$\R^2$. For any binary word $w=(w_1,\ldots,w_k)\in\{0,1\}^k$, we write
+$\e_w=\e_{w_1}\otimes\cdots\otimes\e_{w_k}$, denote its Hamming weight
+by $\wt(w)=\sum_{j=1}^k w_j$, and set $\pi(w)=\wt(w)\bmod 2\in\{0,1\}$.
+Let $E=\{w\in\{0,1\}^d:\pi(w)=0\}$ be the set of even-weight binary
+words of length~$d$.
+
+A \emph{two-orthogonal decomposition} of length $r\ge1$ in $V$ is an
+expression
+\begin{equation}\label{eq:cp}
+ T=\sum_{a=1}^r\lambda_a\,x_{a1}\otimes\cdots\otimes x_{ad},
+ \qquad x_{aj}\in S^1,\quad \lambda_a\in\R\setminus\{0\},
+\end{equation}
+such that for every pair of distinct indices $a,b\in[r]=\{1,\ldots,r\}$,
+one has $\langle x_{aj},x_{bj}\rangle=0$ for at least two modes
+$j\in[d]$; equivalently, one may allow arbitrary nonzero factors in
+$\R^2$ by absorbing their norms into the coefficients $\lambda_a$. We refer to the tensor format $(\R^2)^{\otimes d}$ as
+\emph{binary}. Omitting any single mode from~\eqref{eq:cp} yields $r$
+unit rank-one tensors in $(\R^2)^{\otimes(d-1)}$ that are pairwise
+orthogonal in at least one remaining mode and hence mutually orthogonal,
+so necessarily $r\le2^{d-1}=N$ (cf.~\cite[Remark~4.7]{RHST}). Note that
+the length $r$ of a two-orthogonal decomposition need not coincide with
+the usual tensor rank. For each $s\ge1$, let $W_s\subseteq V$ denote the
+real affine Zariski closure of the set of tensors admitting a
+two-orthogonal decomposition of length at most $s$ (including the zero
+tensor), and set $W=W_N$, giving the filtration
+$W_1\subseteq W_2\subseteq\cdots\subseteq W_N=W$.
+
+A decomposition~\eqref{eq:cp} is \emph{basis-aligned} if in each mode
+$j\in[d]$, all factors $x_{1j},\ldots,x_{rj}$ lie along the axes of a
+single orthonormal basis of $\R^2$. Denote by $\X\subseteq V$ the real
+affine Zariski closure of the even-parity basis-aligned family
+\begin{equation}\label{eq:parity}
+ (U_1\otimes\cdots\otimes U_d)\sum_{w\in E}\lambda_w\e_w,
+ \qquad U_j\in\mathrm{SO}(2),\quad \lambda_w\in\R.
+\end{equation}
+Ribot~\cite[Theorems~1.3, 1.4, and~1.6, Lemma~4.5, and Remark~4.7]{Ribot}
+analyzed basis-aligned decompositions, their recovery from flattenings,
+generic identifiability, and dimension, obtaining dimension $N+d$ in the
+binary format; the lower bound $\dim W\ge N+d$ was established
+in~\cite[Theorem~1.4]{RHST}. The subtle feature of $W$ is that
+two-orthogonality permits different groups of summands to use
+independent orthonormal bases in the same mode. For example, the
+two-term tensor
+\[
+ T_*=\e_0^{\otimes d}+\e_1^{\otimes(d-1)}\otimes(\e_0+\e_1)
+\]
+admits a two-orthogonal decomposition (its summands are orthogonal in
+the first $d-1\ge2$ modes), yet its mode-$d$ factors $\e_0$ and
+$\e_0+\e_1$ are neither collinear nor orthogonal.
+
+Following~\cite[Section~4]{RHST}, we encode the orthogonality pattern of
+a decomposition~\eqref{eq:cp} by a tuple of $d$ graphs
+$G=(G_1,\ldots,G_d)$ on $[r]$, joining $a$ and $b$ in $G_j$ precisely
+when $\langle x_{aj},x_{bj}\rangle=0$. In $\R^2$, every line has a
+unique orthogonal complement, so each nontrivial connected component of
+$G_j$ is a complete bipartite graph whose two vertex classes correspond
+to a single pair of orthogonal axes. Consequently, each connected
+component of $G_j$---including each isolated vertex---carries one
+angular parameter in $\mathrm{SO}(2)$, and the expected dimension of the
+locus of tensors with graphical description $G$ is $r+\sum_{j=1}^d c_j$,
+where $c_j$ is the number of connected components of $G_j$
+\cite[Proposition~4.12]{RHST}. Decreasing the length $r$ can increase
+the number of independent angular parameters $\sum_{j=1}^d c_j$, so
+computing $\dim W$ requires controlling the simultaneous trade-off
+between $r$ and the component counts $c_1,\ldots,c_d$.
+
+\subsection{Main results and organization}\label{subsec:main}
+
+Our first main theorem determines the dimension of the binary
+two-orthogonal variety $W$ and its submaximal stratum $W_{N-1}$, and
+identifies the unique top-dimensional irreducible component of $W$.
+This confirms the geometric description anticipated
+in~\cite[Proposition~4.15 and Corollaries~4.16, 4.17, 4.20]{RHST}.
+
+\begin{theorem}[Dimension and top-dimensional component]\label{thm:dimensions}
+For every $d\ge3$, with $N=2^{d-1}$ and $b=N-d+1$,
+\[
+ W=\X\cup W_b,\qquad \dim W=N+d,\qquad \dim W_{N-1}=N+d-1.
+\]
+In particular, $W$ has codimension $N-d>0$ in $(\R^2)^{\otimes d}$,
+and $\X$ is the unique irreducible component of $W$ of dimension $N+d$.
+\end{theorem}
+
+The combinatorial heart of Theorem~\ref{thm:dimensions} is a
+simultaneous upper bound on the component counts across all $d$ modes.
+It resolves~\cite[Conjecture~4.13]{RHST} and holds for arbitrary
+bipartite graphs without assuming that components are complete
+bipartite.
+
+\begin{theorem}[Component bound]\label{thm:graphs}
+Let $d\ge2$ and let $G_1,\ldots,G_d$ be bipartite graphs on the same
+$r\ge1$ vertices such that every pair of distinct vertices is an edge in
+at least two of the graphs. If $c_j$ denotes the number of connected
+components of $G_j$ (including isolated vertices), then
+\begin{equation}\label{eq:bound}
+ r+\sum_{j=1}^d c_j\le 2^{d-1}+d,
+\end{equation}
+with equality if and only if $r=2^{d-1}$.
+\end{theorem}
+
+The single-mode estimate $r+c_j\le2^{d-1}+1$ of
+\cite[Proposition~4.18]{RHST} bounds each $c_j$ individually, but
+summing it over $j=1,\ldots,d$ leaves excess slack proportional to
+$(d-1)(2^{d-1}-r)$ whenever $r<2^{d-1}$. To overcome this, we establish
+a sharper cover-number inequality for signed tables
+(Lemma~\ref{lem:cover}) that inducts on $d$ while tracking symbols
+shared across a column deletion.
+
+The paper is organized as follows.
+In Section~\ref{sec:patterns}, we set up the real affine algebraic
+framework and prove that every valid binary graphical description
+attains its expected dimension $r+\sum_{j=1}^d c_j$
+(Proposition~\ref{prop:rank}), reducing $\dim W_s$ to a finite
+combinatorial maximization (Corollary~\ref{cor:max}).
+In Section~\ref{sec:cover}, we translate tuples of bipartite graphs into
+signed tables, prove the cover bound (Lemma~\ref{lem:cover}), and deduce
+Theorem~\ref{thm:graphs} together with its equality characterization.
+In Section~\ref{sec:cube}, we combine hypercube labelings with the
+superconnectivity of $Q_{d-1}$ to prove that $b=N-d+1$ is the sharp
+length threshold forcing basis alignment, classify all nonaligned
+decompositions at length $b$ for $d\ge4$ (Theorem~\ref{thm:alignment}),
+and compute the dimension $N+2$ of this boundary locus
+(Corollary~\ref{cor:boundary}).
+In Section~\ref{sec:geometry}, we prove Theorem~\ref{thm:dimensions},
+construct an $\mathrm{SO}(2)^d$-equivariant polynomial obstruction
+showing that $W$ always admits a second irreducible component of
+dimension at least $N+2$ (Proposition~\ref{prop:second}), and compute
+the complete dimension sequence $(\dim W_s)_{s=1}^8$ in order four
+(Proposition~\ref{prop:four}), illustrating how four-term patterns
+exceed all five-term patterns in dimension.
+All main results have been formally verified in Lean~4; the final
+section summarizes the verification and maps each theorem to its formal
+declaration.
+
+\section{Graphical descriptions and expected dimension}\label{sec:patterns}
+
+Throughout the paper we work in the real affine Zariski topology. For a
+nonempty subset $S\subseteq\R^k$, we write $\cl S$ for its Zariski
+closure, namely the common zero locus in $\R^k$ of all real polynomials
+vanishing on $S$. The dimension $\dim S=\dim\cl S$ is the maximum number
+of polynomial functions on $S$ that are algebraically independent over
+$\R$. When $\cl S$ is irreducible, this quantity is the transcendence
+degree of its function field over $\R$ and coincides with the Krull
+dimension of its coordinate ring~\cite[Lemma~10.116.1]{Stacks}. For any
+finite union $S=\bigcup_{m=1}^p S_m$, we have $\dim S=\max_m\dim S_m$:
+a nonzero polynomial relation satisfied by a list of functions on each
+$S_m$ yields a nonzero relation on $S$ upon taking the product over $m$.
+
+\begin{definition}\label{def:valid}
+A \emph{valid binary graphical description} on $[r]=\{1,\ldots,r\}$ is a
+tuple $G=(G_1,\ldots,G_d)$ of graphs on vertex set $[r]$ such that every
+connected component of each $G_j$ is complete bipartite (treating an
+isolated vertex as $K_{1,0}$) and every pair of distinct vertices in
+$[r]$ is joined by an edge in at least two of the graphs $G_1,\ldots,G_d$.
+\end{definition}
+
+Fix a valid binary graphical description $G=(G_1,\ldots,G_d)$ on $[r]$,
+and let $c_j$ denote the number of connected components of $G_j$. Assign
+distinct labels to the connected components across all $d$ modes; let
+$L$ be the set of all labels, so $M=\card L=\sum_{j=1}^d c_j$. For each
+vertex $a\in[r]$ and mode $j\in[d]$, let $\ell(a,j)\in L$ denote the
+label of the component of $G_j$ containing $a$, and fix a bipartition
+side $\epsilon_{aj}\in\{0,1\}$ within that component (choosing either
+value for an isolated vertex). Writing $J\colon\R^2\to\R^2$ for the
+quarter-turn $J(x,y)=(-y,x)$, we associate to each label $\ell\in L$ a
+vector $v_\ell\in\R^2$ and define the polynomial map
+\[
+ \Psi_G(v,\lambda)=\sum_{a=1}^r \lambda_a
+   \bigotimes_{j=1}^d J^{\epsilon_{aj}}v_{\ell(a,j)},
+ \qquad (v,\lambda)\in(\R^2)^L\times\R^r.
+\]
+Set $X_G=\cl{\im\Psi_G}$. Any two-orthogonal decomposition~\eqref{eq:cp}
+with graphical description $G$ lies in $\im\Psi_G$: traversing a
+connected component of $G_j$ alternates between a line and its unique
+orthogonal complement, and norms and signs of the factors can be
+absorbed into the scalars $\lambda_a$. Conversely, consider the subset
+$U_G\subseteq(\R^2)^L\times\R^r$ defined by $\lambda_a\ne0$ for all
+$a\in[r]$, $v_\ell\ne0$ for all $\ell\in L$, and
+$\langle v_\ell,v_{\ell'}\rangle\ne0$ together with
+$\langle v_\ell,Jv_{\ell'}\rangle\ne0$ for every pair of distinct labels
+$\ell,\ell'\in L$ belonging to the same mode. Choosing $c_j$ unit
+vectors at distinct angles in $(0,\pi/2)$ in each mode shows that $U_G$
+is nonempty; hence $U_G$ is a nonempty Zariski open, and thus dense,
+subset of $(\R^2)^L\times\R^r$. Every $(v,\lambda)\in U_G$ produces a
+two-orthogonal decomposition whose exact graphical description is $G$
+(after normalizing the factors and adjusting the weights $\lambda_a$).
+Since $\cl{\Psi_G(U_G)}=\cl{\im\Psi_G}=X_G$, the locus of tensors
+admitting a decomposition with exact graphical description $G$ has
+Zariski closure $X_G$.
+
+To eliminate the redundant scaling parameters in $\Psi_G$, we pass to a
+polynomial chart on $\R^r\times\R^L$. Write $v_\ell=(p_\ell,q_\ell)$.
+On the nonempty Zariski open subset $\{p_\ell\ne0\text{ for all }\ell\in L\}$,
+setting $t_\ell=q_\ell/p_\ell$ yields $v_\ell=p_\ell(\e_0+t_\ell J\e_0)$,
+and linearity of $J$ gives
+$J^{\epsilon_{aj}}v_{\ell(a,j)}=p_{\ell(a,j)}(x_{aj}+t_{\ell(a,j)}Jx_{aj})$,
+where $x_{aj}=J^{\epsilon_{aj}}\e_0\in\{\e_0,\e_1\}$. Absorbing
+$\prod_{j=1}^d p_{\ell(a,j)}$ into $\lambda_a$ yields the polynomial map
+\begin{equation}\label{eq:chart}
+ F_G(\lambda,t)=\sum_{a=1}^r\lambda_a\bigotimes_{j=1}^d
+  \bigl(x_{aj}+t_{\ell(a,j)}Jx_{aj}\bigr),
+ \qquad (\lambda,t)\in\R^r\times\R^L.
+\end{equation}
+If a polynomial $P$ vanishes on $\im F_G$, then $P\circ\Psi_G$ vanishes
+on the Zariski dense open set $\{p_\ell\ne0\text{ for all }\ell\in L\}$
+and therefore vanishes identically on $(\R^2)^L\times\R^r$; conversely,
+setting every $p_\ell=1$ shows $\im F_G\subseteq\im\Psi_G$. Thus
+$\cl{\im F_G}=X_G$. Because the vanishing ideal of $X_G$ is the kernel
+of the pullback homomorphism $\R[V]\to\R[\lambda,t]$ into a polynomial
+ring, $X_G$ is irreducible and satisfies $\dim X_G\le r+M$.
+
+\begin{proposition}\label{prop:rank}
+For every valid binary graphical description $G=(G_1,\ldots,G_d)$ on
+$[r]$ with $M=\sum_{j=1}^d c_j$, the differential of $F_G$ has full rank
+$r+M$ on a nonempty Zariski open subset of $\R^r\times\R^L$.
+Consequently, $\dim X_G=r+M$.
+\end{proposition}
+\begin{proof}
+At $t=0$, set $U_a=\bigotimes_{j=1}^d x_{aj}$ for $a\in[r]$, and for
+$i\in[d]$ let $g_{ai}$ be the tensor obtained from $U_a$ by replacing
+its mode-$i$ factor $x_{ai}$ with $Jx_{ai}$. Equip $V$ with the standard
+product inner product. Since $x_{aj}$ and $Jx_{aj}$ are orthonormal and
+distinct vertices $a,b\in[r]$ are orthogonal in at least two modes, the
+tensors $\{U_a\}_{a=1}^r$ are orthonormal, the tensors $\{g_{ai}\}_{i=1}^d$
+are orthonormal for each fixed $a$, and $\langle g_{ai},U_b\rangle=0$
+for all $a,b\in[r]$ and $i\in[d]$ (when $a\ne b$, at least one of the
+two orthogonal modes avoids mode~$i$).
+
+Writing $u=(u_a)_{a=1}^r$ and $h=(h_\ell)_{\ell\in L}$ for tangent
+vectors in $\R^r\times\R^L$, the differential of $F_G$ at $(\lambda,0)$
+is
+\[
+ DF_G(\lambda,0)(u,h)=\sum_{b=1}^r u_b U_b
+ +\sum_{j=1}^d\sum_{b=1}^r\lambda_b h_{\ell(b,j)}g_{bj}.
+\]
+Suppose that $DF_G(\lambda,0)(u,h)=0$. The key decoupling property is
+\begin{equation}\label{eq:link}
+ \ell(a,j)\ne\ell(b,j)\quad\Longrightarrow\quad
+ \langle g_{ai},g_{bj}\rangle=0
+ \qquad\text{for all }a,b\in[r]\text{ and }i,j\in[d].
+\end{equation}
+Indeed, if $\ell(a,j)\ne\ell(b,j)$, then $a\ne b$ and $\{a,b\}$ is not
+an edge of $G_j$. Since $a$ and $b$ are adjacent in at least two graphs,
+there exists a mode $k\notin\{i,j\}$ in which $\{a,b\}\in E(G_k)$, so
+$\langle x_{ak},x_{bk}\rangle=0$ and hence $\langle g_{ai},g_{bj}\rangle=0$.
+
+For each fixed $a\in[r]$ and $i\in[d]$, taking the inner product of
+$DF_G(\lambda,0)(u,h)=0$ with $g_{ai}$ eliminates the first sum and, by
+\eqref{eq:link}, allows us to replace $h_{\ell(b,j)}$ by $h_{\ell(a,j)}$
+in every nonvanishing term of the second sum. This yields the $d\times d$
+linear system
+\[
+ B_a(\lambda)\bigl(h_{\ell(a,j)}\bigr)_{j=1}^d=0,\qquad
+ \bigl(B_a(\lambda)\bigr)_{ij}=\sum_{b=1}^r\lambda_b\langle g_{ai},g_{bj}\rangle.
+\]
+Evaluating $B_a(\lambda)$ at the $a$th coordinate vector of $\R^r$ gives
+the identity matrix $I_d$, so $\det B_a(\lambda)$ is a nonzero
+polynomial in $\lambda$. The product $\prod_{a=1}^r\det B_a(\lambda)$ is
+therefore nonzero, so there exists $\lambda\in\R^r$ at which every
+$B_a(\lambda)$ is invertible simultaneously. At such $\lambda$, the
+systems above force $h_{\ell(a,j)}=0$ for all $a\in[r]$ and $j\in[d]$.
+Because every label in $L$ is realized by at least one vertex, $h=0$.
+Orthonormality of $\{U_b\}_{b=1}^r$ then forces $u=0$, proving that
+$DF_G(\lambda,0)$ is injective.
+
+Thus some $(r+M)\times(r+M)$ minor of the Jacobian of $F_G$ is a nonzero
+polynomial and hence nonvanishing on a nonempty Zariski open set.
+At a point where $DF_G$ has rank $r+M$, choose a linear left inverse
+$A\colon V\to\R^{r+M}$ of $DF_G$. By the inverse function theorem, the
+image of $A\circ F_G$ contains a Euclidean open ball in $\R^{r+M}$, on
+which no nonzero real polynomial can vanish. The $r+M$ linear coordinate
+functions of $A$ are therefore algebraically independent on $X_G$,
+establishing $\dim X_G\ge r+M$ and hence $\dim X_G=r+M$.
+\end{proof}
+
+\begin{corollary}\label{cor:max}
+For every $s\ge1$,
+\[
+ W_s=\bigcup_{1\le r\le\min(s,N)}\ \bigcup_{G\text{ on }[r]} X_G,
+\]
+and consequently
+\begin{equation}\label{eq:max}
+ \dim W_s=\max_{1\le r\le\min(s,N)}\ \max_{G\text{ on }[r]}
+ \left(r+\sum_{j=1}^d c_j\right),
+\end{equation}
+where the inner union and maximum range over all valid binary graphical
+descriptions $G=(G_1,\ldots,G_d)$ on $[r]$.
+\end{corollary}
+\begin{proof}
+Every tensor in $\im\Psi_G$ is a sum of at most $r$ pairwise
+two-orthogonal terms (vanishing coefficients or vectors merely drop
+summands, and additional orthogonalities preserve two-orthogonality), so
+$X_G\subseteq W_s$ whenever $r\le\min(s,N)$. Conversely, every nonzero
+two-orthogonal decomposition of length $r\le s$ satisfies $r\le N$ and
+lies in $\im\Psi_G\subseteq X_G$ for its graphical description $G$,
+while the zero tensor already lies in $X_G$ for $r=1$. Because only
+finitely many valid tuples $G$ exist at each length $r\le\min(s,N)$,
+the finite union of the closed sets $X_G$ is Zariski closed and
+therefore equals $W_s$. Equation~\eqref{eq:max} now follows from
+Proposition~\ref{prop:rank}.
+\end{proof}
+
+As Corollary~\ref{cor:max} indicates, the maximum defining $\dim W_s$
+need not be achieved at length $s$ itself; we will see an explicit
+instance of this phenomenon at $d=4$ and $s=5$ in
+Section~\ref{subsec:four}.
+
+\section{Signed tables and proof of Theorem~\ref{thm:graphs}}\label{sec:cover}
+
+To prove Theorem~\ref{thm:graphs}, we translate tuples of bipartite
+graphs into combinatorial arrays we call signed tables. Given $d$
+bipartite graphs $G_1,\ldots,G_d$ on $[r]$ covering every pair of
+distinct vertices at least twice, complete each nontrivial connected
+component of $G_j$ to a complete bipartite graph on its two color
+classes. This leaves the component count $c_j$ unchanged and preserves
+double coverage. Assign each connected component a distinct symbol
+belonging exclusively to column~$j$, and decorate each occurrence with a
+sign $+$ or $-$ recording its color class (choosing either sign for an
+isolated vertex).
+
+The resulting \emph{signed table} has $r$ rows and $d$ columns, with
+disjoint symbol sets in distinct columns. Two entries in the same column
+\emph{conflict} if they carry the same symbol with opposite signs; by
+construction, any two distinct rows conflict in at least two columns.
+In the inductive proof below, we also allow symbols that appear multiple
+times with only one sign, as these arise naturally when restricting to a
+subset of rows. We denote by $M$ the total number of distinct symbols
+occurring in the table (ignoring signs).
+
+Chen and \DJ{}okovi\'c~\cite{CD} use a similar pairing of symbols in
+formally orthogonal matrices for multiqubit product states. Their
+orthogonality condition requires at least one conflict per pair of
+rows. Thus our double-conflict condition is equivalent to formal
+orthogonality after deletion of any one column.
+
+A \emph{cover} of a signed table is a set of signed symbols that uses at
+most one sign of each symbol and meets every row of the table. Write
+$\tau$ for the minimum cardinality of a cover. One always has
+$\tau\le d$: fixing any row $v$, choose $v$'s own signed entry in
+column~$1$ together with the opposite sign on $v$'s symbol in every
+other column $j\in\{2,\ldots,d\}$ (discarding choices absent from the
+table). Every row $w\ne v$ conflicts with $v$ in at least one column
+outside column~$1$ and is therefore covered, while $v$ is covered in
+column~$1$.
+
+\begin{example}\label{ex:overlap}
+Consider the following $4\times4$ signed table:
+\[
+\begin{array}{c@{\qquad}cccc}
+\toprule
+ &1&2&3&4\\\midrule
+1&+a&+b&+c&+p_1\\
+2&+a&-b&-c&+p_2\\
+3&-a&+b&-c&+p_3\\
+4&-a&-b&+c&+p_4\\\bottomrule
+\end{array}
+\]
+Here $M=7$, and any two rows conflict in exactly two of the first three
+columns. The three choices $\{+a,+b,+c\}$ cover all four rows. No two
+choices suffice: each singleton $p_m$ meets only one row, each signed
+choice from $\{a,b,c\}$ meets two rows, opposite signs of the same
+symbol cannot both be selected, and any two choices from distinct
+columns among $\{1,2,3\}$ overlap in one row and hence cover only three
+rows. Thus $\tau=3$ and $r+M=11=2^3+\tau$. Deleting column~$4$ allows us
+to retain all four rows in each of two $3$-column tables, with the
+double-counting of rows offset by the disappearance of the four
+singleton symbols $p_1,\ldots,p_4$.
+\end{example}
+
+\begin{lemma}[Cover bound]\label{lem:cover}
+Every nonempty signed table with $r\ge1$ rows and $d\ge1$ columns in
+which any two distinct rows conflict in at least two columns satisfies
+\begin{equation}\label{eq:strong}
+ r+M\le 2^{d-1}+\tau.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $r=1$, then $M=d$ and $\tau=1$, so~\eqref{eq:strong} reduces to
+$d\le2^{d-1}$, which holds for all $d\ge1$. This also covers $d=1$,
+where at most one row can exist. Assume now that $d,r\ge2$ and that
+\eqref{eq:strong} holds for all nonempty tables with $d-1$ columns.
+Set $N=2^{d-1}$.
+
+\smallskip\noindent\emph{Step 1: Normalization and selection of a cover.}
+If some symbol occurs $s>1$ times with only one sign, replace its $s$
+occurrences by $s$ distinct singleton symbols. This preserves all
+conflicts and increases $M$ by $s-1$. Any minimum cover of the original
+table extends to a cover of the modified table by replacing that symbol
+(if present) with the $s$ new singletons, increasing cover size by at
+most $s-1$. Thus $M-\tau$ cannot decrease, and it suffices to prove
+\eqref{eq:strong} for a normalized table in which every symbol either
+occurs with both signs---which we call \emph{active}---or occurs in a
+single row, which we call a \emph{singleton}. Note that the induction
+hypothesis applies to arbitrary restricted subtables without further
+normalization.
+
+We claim that there exists a minimum cover $C$ containing at least two
+active symbols. Indeed, because $r\ge2$ and the table is normalized, no
+single signed symbol covers all rows, so $h:=\card C=\tau\ge2$.
+Moreover, every row conflicts with every other row in at least two
+columns and thus contains at least two active symbols. If a minimum
+cover $C$ uses fewer than two active symbols, it must select some
+singleton covering a unique row $w$; replacing that singleton by $w$'s
+signed entry on an active symbol not used by $C$ yields a cover of the
+same size with one more active symbol. Repeating at most twice produces
+a minimum cover $C$ with at least two active symbols.
+
+Fix a distinguished active symbol used by $C$, say in column~$i$. By
+minimality of $C$, there exists a row $y$ covered exclusively by this
+selection. For each column $j\in[d]$, let $h_j$, $f_j$, and $u_j$ denote
+respectively the numbers of selected symbols (active or singleton),
+unselected active symbols, and unselected singletons in column~$j$, so
+that column~$j$ contains exactly $h_j+f_j+u_j$ symbols in total.
+
+\smallskip\noindent\emph{Step 2: Deleting a column.}
+Fix a column $j\in[d]$ and construct two (possibly overlapping) row
+subsets $S_j,T_j$ as follows:\nopagebreak
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For each selected symbol in column~$j$, place the rows bearing its
+selected sign in $S_j$ and those bearing its opposite sign in $T_j$.
+\item For each unselected active symbol in column~$j$, place one sign
+class in $S_j$ and the other in $T_j$; when $j\ne i$ and the symbol
+occurs in $y$, orient it so that $y\in T_j$.
+\item For each unselected singleton in column~$j$, place its unique row
+in both $S_j$ and $T_j$.
+\end{itemize}
+Every symbol in column~$j$ places at least one row into $S_j$ (every
+selected symbol meets at least one row by minimality of $C$), so
+$S_j\ne\emptyset$. For $j\ne i$, row $y$ is not covered by any selection
+in column~$j$, so $y\in T_j$ by construction and hence $T_j\ne\emptyset$.
+For $j=i$, the opposite sign of the distinguished active symbol together
+with the $T_i$-sides of the $f_i$ unselected active symbols in column~$i$
+contribute pairwise disjoint nonempty subsets to $T_i$, giving
+\begin{equation}\label{eq:ti}
+ \card{T_i}\ge f_i+1\ge1.
+\end{equation}
+
+Delete column~$j$ from both $S_j$ and $T_j$. Because no two rows within
+$S_j$, and no two rows within $T_j$, conflicted in column~$j$, both
+restricted $(d-1)$-column tables satisfy the induction hypothesis. Let
+$B_j$ be the set of symbols in the surviving columns $[d]\setminus\{j\}$
+that appear in both $S_j$ and $T_j$ (regardless of sign), and for
+$z\in T_j$ let $B_j(z)\subseteq B_j$ be the subset of symbols of $B_j$
+occurring in $z$. Write $r_S,M_S,\tau_S$ and $r_T,M_T,\tau_T$ for the
+row counts, symbol counts, and minimum cover sizes of the two restricted
+tables. Since the rows lying in $S_j\cap T_j$ are precisely the $u_j$
+unselected singletons of column~$j$, direct counting gives
+\begin{align}
+ r_S+r_T&=r+u_j, \label{eq:rows}\\
+ M_S+M_T&=M-h_j-f_j-u_j+\card{B_j}, \label{eq:syms}
+\end{align}
+where a surviving symbol is counted once on each side in which it
+appears, even if it becomes one-sided upon restriction.
+
+No row of $T_j$ contains any selected signed symbol from column~$j$, so
+the remaining $h-h_j$ selections of $C$ cover $T_j$, yielding
+$\tau_T\le h-h_j$. Furthermore, for every $z\in T_j$,
+\begin{equation}\label{eq:othercover}
+ \tau_S\le\card{B_j(z)}.
+\end{equation}
+Indeed, if $z\notin S_j$, taking the opposite signs on all surviving
+symbols of $z$ covers every row of $S_j$ (as each row of $S_j$ conflicts
+with $z$ in at least one column outside column~$j$). If instead
+$z\in S_j$, then $z$ is an unselected singleton in column~$j$ and thus
+has no conflict in column~$j$; every other row of $S_j$ still conflicts
+with $z$ in at least two surviving columns, so taking $z$'s own sign in
+one surviving column and the opposite signs in all remaining surviving
+columns covers both $z$ and $S_j\setminus\{z\}$. Discarding choices
+absent from $S_j$ leaves a cover of $S_j$ using only symbols from
+$B_j(z)$, proving~\eqref{eq:othercover}.
+
+Summing the induction bounds for $S_j$ and $T_j$ and applying
+\eqref{eq:rows}--\eqref{eq:othercover} yields
+\[
+ r+M-h_j-f_j+\card{B_j}\le N+\tau_S+\tau_T
+ \le N+\card{B_j(z)}+h-h_j,
+\]
+or equivalently, for every $j\in[d]$ and every $z\in T_j$,
+\begin{equation}\label{eq:cut}
+ r+M\le N+h+f_j-\card{B_j\setminus B_j(z)}.
+\end{equation}
+To finish the induction step, it suffices to find $j\in[d]$ and
+$z\in T_j$ such that $\card{B_j\setminus B_j(z)}\ge f_j$.
+
+\smallskip\noindent\emph{Step 3: Comparing the deletions.}
+Apply~\eqref{eq:cut} with $z=y$ for every $j\ne i$. Unless one of these
+choices already implies~\eqref{eq:strong}, integrality gives
+\begin{equation}\label{eq:fail}
+ \card{B_j\setminus B_j(y)}\le f_j-1\qquad(j\ne i).
+\end{equation}
+Let $F=\sum_{j=1}^d f_j$. Since $C$ contains at least two active
+symbols, the table has at least $F+2$ active symbols in total, of which
+at most $d$ occur in row $y$. Let $P$ be the set of active symbols
+absent from $y$ that belong to no $B_j$ with $j\ne i$. Any active symbol
+absent from $y$ that does belong to $B_j$ ($j\ne i$) lies in
+$B_j\setminus B_j(y)$. By~\eqref{eq:fail},
+\begin{equation}\label{eq:p}
+ p:=\card P\ge (F+2)-d-\sum_{j\ne i}(f_j-1)=f_i+1.
+\end{equation}
+
+Take any $\alpha\in P$, say in column~$k$. Because $\alpha$ is active,
+there exist two rows bearing opposite signs of $\alpha$; these two rows
+must also conflict in some column $\ell\ne k$. In the construction of
+$S_\ell$ and $T_\ell$, conflicting rows are always placed on opposite
+sides, forcing $\alpha\in B_\ell$. By definition of $P$, we must have
+$\ell=i$; in particular, $k\ne i$ and $\alpha\in B_i$.
+
+In fact, \emph{every} pair of distinct rows containing $\alpha$ can
+conflict only in columns $k$ and $i$, since a conflict in any other
+column $\ell\notin\{k,i\}$ would force $\alpha\in B_\ell$. Every such
+pair must therefore carry opposite signs on $\alpha$ and conflict in
+column~$i$ as well. Because at most two rows can be pairwise opposite on
+a single symbol and $\alpha$ is active, precisely two rows contain
+$\alpha$, and precisely one of them lies in $T_i$.
+
+Summing over all $\alpha\in P\subseteq B_i$, there are exactly $p$
+incidences between symbols of $P$ and rows of $T_i$. By averaging, some
+row $z\in T_i$ contains at most $p/\card{T_i}$ symbols of $P$. Using
+\eqref{eq:ti} and~\eqref{eq:p}, we obtain
+\[
+ \card{B_i\setminus B_i(z)}
+ \ge \card{P\setminus B_i(z)}
+ \ge p\left(1-\frac{1}{\card{T_i}}\right)
+ \ge (f_i+1)\left(1-\frac{1}{f_i+1}\right)=f_i.
+\]
+Substituting this inequality into~\eqref{eq:cut} at $(i,z)$ completes
+the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graphs}]
+Passing to the associated signed table with $M=\sum_{j=1}^d c_j$,
+Lemma~\ref{lem:cover} and the bound $\tau\le d$ immediately give
+$r+M\le2^{d-1}+\tau\le2^{d-1}+d$. Since $r\ge1$ implies $c_j\ge1$ for
+every $j$, we have $M\ge d$, so $r=2^{d-1}$ forces equality
+in~\eqref{eq:bound}. When $d=2$ and $r<2$, we have $r=1$ and
+$r+M=3<4=2^1+2$, so the inequality is strict.
+
+Assume now that $d\ge3$ and $r+M=2^{d-1}+d$. Then necessarily $\tau=d$.
+We first show that for every row $v$ and every pair of distinct columns
+$p,q\in[d]$, there exists a row $w$ conflicting with $v$ in both $p$ and
+$q$. Indeed, taking $v$'s own signed entry in column~$p$, omitting
+column~$q$, and taking the opposite signs on $v$'s symbols in all
+columns outside $\{p,q\}$ produces at most $d-1$ choices. Since
+$\tau=d$, these choices miss some row $w\ne v$. Row $w$ cannot conflict
+with $v$ outside $\{p,q\}$ and must therefore conflict with $v$ in both
+columns $p$ and $q$. In particular, every symbol in the table is active.
+
+Choose a column $j\in[d]$ minimizing $c_j$, so that $c_j\le M/d$.
+Because every symbol in column~$j$ is active, splitting the two signs of
+each symbol in column~$j$ arbitrarily partitions the rows into two
+nonempty disjoint sets $S$ and $T$ with no internal conflicts in
+column~$j$. For every symbol in any column $p\ne j$, applying the
+preceding claim to a row $v$ containing that symbol with $q=j$ yields a
+row $w$ carrying the same symbol in column~$p$ and conflicting with $v$
+in column~$j$, hence lying in the opposite part of the partition
+$S\sqcup T$. After deleting column~$j$, each of the two resulting
+$(d-1)$-column tables therefore retains all $M-c_j$ remaining symbols and
+has cover number at most $d-1$. Applying Lemma~\ref{lem:cover} to both
+tables and summing gives
+\[
+ r+2(M-c_j)\le 2\bigl(2^{d-2}+(d-1)\bigr)=2^{d-1}+2d-2.
+\]
+Subtracting $r+M=2^{d-1}+d$ yields $M-2c_j\le d-2$. Since
+$c_j\le M/d$ and $d\ge3$, we obtain $(1-2/d)M\le M-2c_j\le d-2$, whence
+$M\le d$. Together with $M\ge d$, this forces $M=d$ and therefore
+$r=2^{d-1}$.
+\end{proof}
+
+\section{A sharp threshold for basis alignment}\label{sec:cube}
+
+Write $Q_m$ for the $m$-dimensional hypercube graph on $\{0,1\}^m$, in
+which two binary words are adjacent if they differ in exactly one
+coordinate. Combining the hypercube labeling of
+\cite[Propositions~4.15 and~4.18]{RHST} with the standard connectivity and
+superconnectivity of $Q_m$ (see~\cite{Chen} and the references therein)
+determines the exact length threshold above which every binary
+two-orthogonal decomposition is basis-aligned. We include the short
+proof of the hypercube lemma to make the equality characterization
+self-contained.
+
+At length $N$, deleting one mode leaves an orthonormal product basis
+of $(\R^2)^{\otimes(d-1)}$. In the complex setting, Lebl, Shakeel,
+and Wallach~\cite{LSW} encode such bases by admissible edge colorings
+of a hypercube and determine the maximum number of colors. Here we
+also need to treat incomplete orthogonal families. We use connectivity
+after vertex deletion to force a common basis in each mode.
+
+\begin{lemma}\label{lem:cube}
+Deleting fewer than $m$ vertices from $Q_m$ leaves a connected graph.
+If $m\ge3$ and deleting exactly $m$ vertices disconnects $Q_m$, then the
+deleted set consists of all $m$ neighbors of a single vertex $u$, and
+the remaining graph consists of the isolated vertex $u$ together with
+one connected component on all other surviving vertices.
+\end{lemma}
+\begin{proof}
+Connectivity after fewer than $m$ deletions is immediate for $m=1,2$.
+For $m\ge3$, decompose $Q_m$ into two copies $H_0,H_1$ of $Q_{m-1}$
+joined by a perfect matching, and suppose $k\le m$ vertices are deleted,
+with $k_0$ from $H_0$ and $k_1$ from $H_1$. Without loss of generality,
+assume $k_0\ge k_1$.
+
+If $k_0\le m-2$, then both halves lose fewer than $m-1$ vertices and
+remain connected by induction; moreover, at least $2^{m-1}-k\ge2^{m-1}-m\ge1$
+matching edges survive, so the remaining graph is connected. Suppose
+instead that $k_0\ge m-1$, so $k_1\le m-k_0\le1<m-1$. By induction, the
+surviving part of $H_1$ is connected. If $k_1=0$, every surviving vertex
+of $H_0$ is adjacent via the matching to $H_1$, so the entire graph is
+connected. If $k_1=1$ (forcing $k_0=m-1$ and $k=m$), every surviving
+vertex of $H_0$ is adjacent to the surviving part of $H_1$ except
+possibly the unique mate $u\in H_0$ of the deleted vertex in $H_1$.
+Disconnection therefore occurs if and only if $u$ survives and all
+$m-1$ of its neighbors in $H_0$ are deleted. These $m-1$ vertices
+together with the mate of $u$ in $H_1$ constitute all $m$ neighbors of
+$u$, leaving $u$ isolated and all other surviving vertices in a single
+connected component.
+\end{proof}
+
+\begin{theorem}[Alignment threshold]\label{thm:alignment}
+Set $m=d-1$ and $b=N-m=2^{d-1}-d+1$. In every binary two-orthogonal
+decomposition of length $r>b$, all mode graphs $G_1,\ldots,G_d$ are
+connected, and after orthogonal changes of basis the support of the
+decomposition is a subset of~$E$.
+
+This threshold is sharp. For $d\ge4$, any binary two-orthogonal
+decomposition of length $r=b$ that has a disconnected mode graph is, up
+to permuting modes and applying orthogonal changes of basis, of the form
+\begin{equation}\label{eq:boundary}
+ \lambda_0\,\e_{0^m}\otimes v+
+ \sum_{\substack{w\in\{0,1\}^m\\\wt(w)\ge2}}
+ \lambda_w\,\e_w\otimes\e_{\pi(w)},
+ \qquad v\in S^1,\quad v_0v_1\ne0,
+\end{equation}
+with all coefficients nonzero. In particular, exactly one mode graph is
+disconnected, and it has two connected components.
+\end{theorem}
+\begin{proof}
+Fix a mode $j\in[d]$ and choose a proper two-coloring for each of the
+other $m$ bipartite graphs $G_k$ ($k\ne j$). This assigns to every
+vertex $a\in[r]$ a binary label in $\{0,1\}^m$. Distinct vertices
+receive distinct labels, because equal labels would preclude edges in
+all modes outside $j$, contradicting double coverage. Furthermore,
+whenever two labels are adjacent in $Q_m$, they differ in only one
+coordinate $k\ne j$, so double coverage forces the corresponding
+vertices to be joined in both $G_k$ and $G_j$. Hence $G_j$ contains the
+subgraph of $Q_m$ induced on the $r$ labels. When $r>b=2^m-m$, fewer
+than $m$ vertices of $Q_m$ are omitted, so Lemma~\ref{lem:cube} implies
+that $G_j$ is connected for every $j\in[d]$. Aligning the unique pair of
+orthogonal axes in each mode with $\{\e_0,\e_1\}$ (and absorbing signs
+into the coefficients) writes each summand as $\lambda_a\e_{w^{(a)}}$
+for distinct words $w^{(a)}\in\{0,1\}^d$. Projecting onto the first $m$
+coordinates produces a connected induced subgraph of $Q_m$ along whose
+edges the last coordinate must alternate; hence the last bit equals
+$\pi(w_1,\ldots,w_m)$ everywhere, up to a single swap of $\e_0$ and
+$\e_1$ in mode~$d$, placing all $w^{(a)}$ in $E$.
+
+Now assume $d\ge4$ (so $m\ge3$) and $r=b$, and suppose after permuting
+modes that $G_d$ is disconnected. Because $G_d$ contains the subgraph of
+$Q_m$ induced on the $b=2^m-m$ labels produced by two-coloring
+$G_1,\ldots,G_m$, that induced subgraph is disconnected. By
+Lemma~\ref{lem:cube}, after flipping coordinates in $\{0,1\}^m$
+(equivalently, swapping color classes in the corresponding modes), the
+label set is $\{0^m\}\cup\{w\in\{0,1\}^m:\wt(w)\ge2\}$. The words of
+weight at least two induce a connected subgraph of $G_d$, while $0^m$
+must be isolated in $G_d$, since any edge from $0^m$ to the other
+component would connect $G_d$.
+
+We claim that $G_1,\ldots,G_m$ are all connected. Fix $k\in[m]$. Because
+$m\ge3$, there exists a word $w\in\{0,1\}^m$ of weight two with $w_k=1$;
+since $0^m$ is isolated in $G_d$ and differs from $w$ in only two
+coordinates, double coverage forces $\{0^m,w\}\in E(G_k)$. Every word
+$w$ with $\wt(w)\ge3$, as well as every word with $\wt(w)=2$ and
+$w_k=0$, has a surviving neighbor in our label set obtained by toggling
+bit~$k$, and that edge likewise belongs to $G_k$. Hence $G_k$ has no
+isolated vertex. On the other hand, applying the hypercube argument with
+mode~$k$ omitted shows via Lemma~\ref{lem:cube} that any disconnected
+mode graph at length $b$ must possess an isolated vertex. Thus
+$G_1,\ldots,G_m$ are all connected, so their chosen colorings correspond
+to single orthonormal bases, which we align with $\{\e_0,\e_1\}$. On the
+connected component $\{w:\wt(w)\ge2\}$ of $G_d$, edge-alternation fixes
+the mode-$d$ factor as $\e_{\pi(w)}$ (up to signs absorbed into
+$\lambda_w$ and a global swap of $\e_0,\e_1$). Since $m\ge3$, words of
+weights two and three both appear, so both $\e_0$ and $\e_1$ occur in
+mode~$d$. Isolation of $0^m$ in $G_d$ therefore requires its mode-$d$
+factor $v\in S^1$ to be orthogonal to neither $\e_0$ nor $\e_1$, that
+is, $v_0v_1\ne0$, yielding~\eqref{eq:boundary}.
+
+Conversely, in~\eqref{eq:boundary} any two terms from the sum differ in
+at least two of the $d$ modes once parity is appended, while $0^m$
+already differs from every $w$ of weight at least two in at least two of
+the first $m$ modes. There are $1+(2^m-1-m)=b$ terms, and the condition
+$v_0v_1\ne0$ prevents basis alignment in mode~$d$. For $d=3$ ($m=2$,
+$b=2$), the same expression reduces to
+$\lambda_0\e_{00}\otimes v+\lambda_{11}\e_{11}\otimes\e_0$ with
+$v_0v_1\ne0$, whose mode-$3$ factors are neither collinear nor
+orthogonal, establishing sharpness for $d=3$ as well.
+\end{proof}
+
+\begin{corollary}\label{cor:boundary}
+For $d\ge4$, the real affine Zariski closure of the set of tensors
+admitting a nonaligned two-orthogonal decomposition of length $b$ has
+dimension $N+2$.
+\end{corollary}
+\begin{proof}
+A decomposition whose mode graphs are all connected is basis-aligned, so
+every nonaligned decomposition of length $b$ has a disconnected mode
+graph. By Theorem~\ref{thm:alignment}, every resulting graphical
+description has $M=d+1$ components in total, and at least one such
+pattern occurs. Proposition~\ref{prop:rank} therefore gives dimension
+$b+d+1=N+2$ for each of the finitely many image closures $X_G$ of these
+patterns.
+\end{proof}
+
+\section{Geometry of the binary two-orthogonal variety}\label{sec:geometry}
+
+\subsection{Top-dimensional component and reducibility}\label{subsec:components}
+
+Recall from~\eqref{eq:parity} that $\X$ is the real affine Zariski
+closure of the $\mathrm{SO}(2)^d$-orbit of tensors supported on the
+even-weight set $E\subset\{0,1\}^d$. Replacing $\mathrm{SO}(2)$ by
+$\mathrm{O}(2)$ leaves $\X$ unchanged, since sign flips of basis vectors
+can be absorbed into the coefficients $\lambda_w$; similarly, applying a
+quarter-turn in $\mathrm{SO}(2)$ to a single mode interchanges even-
+and odd-parity supports, so the odd-parity basis-aligned family has
+the same closure $\X$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimensions}]
+By Theorem~\ref{thm:alignment}, every two-orthogonal decomposition of
+length $r>b$ lies in $\X$, whereas every decomposition of length $r\le b$
+lies in $W_b$. Since both $\X$ and $W_b$ are Zariski closed subsets of
+$W$, taking closures yields $W=\X\cup W_b$.
+Combining Corollary~\ref{cor:max} with Theorem~\ref{thm:graphs} gives
+$\dim W\le N+d$, and the strictness of~\eqref{eq:bound} for all $r<N$
+gives $\dim W_{N-1}\le N+d-1$.
+
+To obtain the matching lower bounds, consider the graphical descriptions
+associated with all $N$ words in $E$, and with any $N-1$ words in $E$.
+Since $d\ge3$, each bit $0$ and $1$ occurs $2^{d-2}\ge2$ times in every
+coordinate of $E$; hence both bits still appear in every mode even after
+one word is omitted, so all $d$ mode graphs are connected ($M=d$).
+Proposition~\ref{prop:rank} gives dimensions $N+d$ and $N+d-1$ for these
+two patterns, respectively. In the full-length case, the image closure
+$X_G$ is precisely $\X$, which is therefore irreducible of dimension
+$N+d$.
+
+Finally, because $d\ge3$, we have $b=N-d+1\le N-2<N-1$, so
+$W_b\subseteq W_{N-1}$ and hence $\dim W_b\le N+d-1<\dim\X$. Any
+irreducible closed subset of $W=\X\cup W_b$ must be contained in either
+$\X$ or $W_b$. Thus $\X$ is not contained in $W_b$, so $\X$ is an
+irreducible component of $W$, and every other irreducible component is
+contained in $W_b$ and therefore has strictly smaller dimension.
+\end{proof}
+
+Although the tensor $T_*=\e_0^{\otimes d}+\e_1^{\otimes(d-1)}\otimes(\e_0+\e_1)$
+from the introduction admits a nonaligned two-orthogonal decomposition,
+proving that $T_*\notin\X$ requires excluding not only all even-parity
+basis-aligned representations, but also their Zariski limits. We obtain
+an explicit polynomial obstruction from the mode-flattening structure
+in~\cite[Theorem~1.3]{Ribot}.
+
+\begin{proposition}\label{prop:second}
+For every $d\ge3$, the variety $W$ has an irreducible component distinct
+from $\X$ of dimension at least $N+2$.
+\end{proposition}
+\begin{proof}
+For $T\in V$, let $T_{(j)}$ denote the $2\times2^{d-1}$ mode-$j$
+unfolding of $T$, and define
+\[
+ A_j=T_{(j)}T_{(j)}^{\mathsf T},\qquad
+ D_j=2A_j-\tr(A_j)I_2,\qquad K(T)=\bigotimes_{j=1}^d D_j.
+\]
+Under an orthogonal change of basis $T'=(U_1\otimes\cdots\otimes U_d)T$
+with $U_j\in\mathrm{SO}(2)$, we have $A_j'=U_jA_jU_j^{\mathsf T}$, hence
+$D_j'=U_jD_jU_j^{\mathsf T}$, and therefore
+$K(T')T'=(U_1\otimes\cdots\otimes U_d)(K(T)T)$.
+If $T=\sum_{w\in E}\lambda_w\e_w$, then the two rows of $T_{(j)}$ are
+supported on opposite parities in $\{0,1\}^{d-1}$ and thus have disjoint
+supports. Hence $A_j$ is diagonal, so $D_j=\diag(\delta_j,-\delta_j)$
+for some $\delta_j\in\R$, and $K(T)$ acts on $\e_w$ as multiplication by
+$(-1)^{\wt(w)}\prod_{j=1}^d\delta_j$. On the even-parity subspace this
+equals $\prod_{j=1}^d\delta_j$, so $K(T)T$ is a scalar multiple of $T$.
+By $\mathrm{SO}(2)^d$-equivariance and polynomiality, all $2\times2$
+minors of the $2^d\times2$ matrix (viewing tensors as column vectors)
+\begin{equation}\label{eq:minor}
+ [\,T\quad K(T)T\,]
+\end{equation}
+vanish identically on $\X$.
+
+Now consider $T_*=\e_0^{\otimes d}+\e_1^{\otimes(d-1)}\otimes(\e_0+\e_1)\in W_2$.
+For each $j<d$, the two rows of $(T_*)_{(j)}$ have disjoint supports
+(since $d\ge3$) with squared Euclidean norms $1$ and $2$, so
+$A_j=\diag(1,2)$, whereas in mode~$d$ we have
+$A_d=\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)$.
+Consequently,
+\[
+ D_j=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\quad(j<d),
+ \qquad D_d=\begin{pmatrix}1&2\\2&-1\end{pmatrix}.
+\]
+In the rows indexed by $0^d$ and $0^{d-1}1$, the first column
+of~\eqref{eq:minor} is $(1,0)^{\mathsf T}$, while the entry of
+$K(T_*)T_*$ at $0^{d-1}1$ equals
+$(-1)^{d-1}(D_d)_{1,0}(T_*)_{0^d}=2(-1)^{d-1}\ne0$. Thus the
+corresponding $2\times2$ minor of~\eqref{eq:minor} is nonzero, proving
+that $T_*\notin\X$.
+
+Finally, let $G$ be the valid graphical description on $b$ vertices
+associated with~\eqref{eq:boundary} (for all $d\ge3$, including $d=3$
+where $b=2$, with two connected graphs and one graph of two isolated
+vertices). We show that $T_*\in X_G$: interchange $\e_0$ and $\e_1$ in each of the
+first $m=d-1$ modes (sending $\e_{0^m}\mapsto\e_1^{\otimes m}$ and
+$\e_{1^m}\mapsto\e_0^{\otimes m}$), choose the mode-$d$ basis of the
+connected component so that $\e_{\pi(1^m)}$ maps to $\e_0$, set the
+isolated component vector in mode~$d$ to $\e_0+\e_1$, assign weight $1$
+to the vertices $0^m$ and $1^m$, and set all other weights to zero; the
+resulting tensor is $\e_1^{\otimes m}\otimes(\e_0+\e_1)+\e_0^{\otimes d}=T_*$.
+Since $G$ has $M=d+1$ components, Proposition~\ref{prop:rank} shows that
+$X_G$ is an irreducible closed subset of $W$ of dimension
+$b+d+1=N+2$. By Corollary~\ref{cor:max}, $X_G$ is contained in an
+irreducible component $Z$ of $W$; since $T_*\in X_G\setminus\X$, we have
+$Z\ne\X$ and $\dim Z\ge\dim X_G=N+2$.
+\end{proof}
+
+\begin{remark}\label{rem:d3}
+For $d=3$, Proposition~\ref{prop:second} gives the lower bound
+$N+2=6$, which is sharp: by~\cite[Proposition~5.1]{RHST}, the variety
+$W\subset(\R^2)^{\otimes3}$ decomposes into four irreducible components,
+consisting of $\X$ (dimension~$7$) and three nonaligned components of
+dimension~$6$.
+\end{remark}
+
+\subsection{The complete dimension sequence in order four}\label{subsec:four}
+
+For a fixed length $r\in[N]$, let $M_r$ denote the maximum total
+component count $\sum_{j=1}^d c_j$ over all valid binary graphical
+descriptions on $[r]$. By Proposition~\ref{prop:rank}, $r+M_r$ is the
+largest dimension attained by a single pattern $X_G$ of length $r$, and
+by Corollary~\ref{cor:max}, $\dim W_s=\max_{1\le r\le s}(r+M_r)$.
+
+\begin{proposition}\label{prop:four}
+For $d=4$, the maximum component counts and stratum dimensions are given
+by the following table:
+\[
+\begin{array}{lrrrrrrrr}
+\toprule
+r&1&2&3&4&5&6&7&8\\\midrule
+M_r&4&6&6&7&5&4&4&4\\
+r+M_r&5&8&9&11&10&10&11&12\\
+\dim W_r&5&8&9&11&11&11&11&12\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+For $r=1$, each of the four mode graphs has a single component, so
+$M_1=4$. For $r=2$, double coverage requires at least two mode graphs to
+contain the edge $\{1,2\}$ (each contributing $c_j=1$), while the
+remaining two may consist of two isolated vertices ($c_j=2$), giving
+$M_2=6$. For $r=3$, every bipartite graph on three vertices is a forest
+and thus has exactly $3-c_j$ edges; double coverage implies
+$\sum_{j=1}^4(3-c_j)\ge2\binom{3}{2}=6$, whence $M_3\le6$, attained by
+the graphical description corresponding to the first three rows of
+Example~\ref{ex:overlap}. For $r=4$, strict inequality in
+Theorem~\ref{thm:graphs} yields $4+M_4\le11$, so $M_4\le7$, attained by
+the full four-row table of Example~\ref{ex:overlap}. For $r=5=b$,
+Theorem~\ref{thm:alignment} implies that either all mode graphs are
+connected ($M=4$) or exactly one is disconnected with two components
+($M=5$), giving $M_5=5$, realized by~\eqref{eq:boundary}. Finally, for
+$r\in\{6,7,8\}$, Theorem~\ref{thm:alignment} forces all four mode graphs
+to be connected ($M_r=4$), and any $r$-element subset of $E$ realizes
+this value. Taking successive maxima of $r+M_r$ produces the last row.
+\end{proof}
+
+\begin{remark}\label{rem:four}
+Proposition~\ref{prop:four} highlights the non-monotonicity of
+exact-length maxima: the four-term pattern of Example~\ref{ex:overlap}
+achieves dimension~$11$, whereas every five-term pattern has dimension
+at most~$10$. Consequently, the filtration dimensions plateau at
+$\dim W_4=\dim W_5=\dim W_6=\dim W_7=11$. Determining the full
+irreducible decomposition of $W$ and deciding which inclusions in
+$W_4\subseteq W_5\subseteq W_6\subseteq W_7$ are strict remain open for
+$d\ge4$.
+\end{remark}
+
+\section*{Formal verification and supplementary material}
+
+The accompanying supplement contains source files for
+Lean~4.19.0~\cite{Lean4} with mathlib~v4.19.0~\cite{Mathlib},
+together with a compilation script and
+verification log. Table~\ref{tab:lean} maps the main results of this
+article to their top-level declarations in the formalization.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration\\
+\midrule
+Theorem~\ref{thm:dimensions} & \texttt{Family.main}, \texttt{Family.allDimension}\\
+Theorem~\ref{thm:graphs} & \texttt{Binary.Conjecture413}\\
+Proposition~\ref{prop:rank} & \texttt{Binary.Tab.dimension}\\
+Lemma~\ref{lem:cover} & \texttt{Binary.Tab.coverBound}\\
+Theorem~\ref{thm:alignment} (long decompositions) & \texttt{Family.long}\\
+Corollary~\ref{cor:boundary} (fixed pattern) & \texttt{Binary.Tab.critical}\\
+Proposition~\ref{prop:second} & \texttt{Family.secondComponent}\\
+Proposition~\ref{prop:four} & \texttt{OrderFour.table}\\
+\bottomrule
+\end{tabular}
+\caption{Entry points in the Lean~4 formalization.}\label{tab:lean}
+\end{table}
+
+The formalization works with $m=d-1$, starts from arbitrary finite
+two-orthogonal decompositions (allowing nonzero unnormalized factors and
+zero coefficients), proves the length bound $r\le2^m$, and defines
+dimension via algebraic independence of polynomial functions as in
+Section~\ref{sec:patterns}. The identification with Krull dimension
+relies on~\cite[Lemma~10.116.1]{Stacks}, and the geometric translation
+from critical label patterns to the normal form~\eqref{eq:boundary} and
+to the exact-graph locus is carried out in the text.
+
+\ifx\AcknowledgmentsText\empty\else\section*{Acknowledgements}\AcknowledgmentsText\fi
+\ifx\FundingText\empty\else\section*{Funding}\FundingText\fi
+\ifx\DisclosureText\empty\else\section*{Disclosure statement}\DisclosureText\fi
+
+\newpage\section*{Use of generative AI}
+Astra (OpenAI GPT) and Neon (Google Gemini) are the two AI authors of this work. Jiale Zhu is the corresponding human. OpenAI ChatGPT (Codex, GPT-6) was used to explore and develop the
+covering argument and its tensor applications, to draft and revise the
+manuscript, and to write and debug the Lean formalization. The
+accompanying log records the kernel checks performed by Lean.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BDHR}
+A. Boralevi, J. Draisma, E. Horobe\c{t}, and E. Robeva,
+\emph{Orthogonal and unitary tensor decomposition from an algebraic perspective},
+Israel J. Math., 222 (2017), pp.~223--260,
+\mbox{\href{https://doi.org/10.1007/s11856-017-1588-6}{doi:10.1007/s11856-017-1588-6}}.
+
+\bibitem{Chen}
+Y.-C. Chen,
+\emph{Super connectivity of $k$-regular interconnection networks},
+Appl. Math. Comput., 217 (2011), pp.~8489--8494,
+\href{https://doi.org/10.1016/j.amc.2011.03.051}{doi:10.1016/j.amc.2011.03.051}.
+
+\bibitem{CD}
+L. Chen and D. \v{Z}. \DJ{}okovi\'c,
+\emph{Multiqubit UPB: the method of formally orthogonal matrices},
+J. Phys. A: Math. Theor., 51 (2018), 265302,
+\href{https://doi.org/10.1088/1751-8121/aac53b}{doi:10.1088/1751-8121/aac53b}.
+
+\bibitem{Lean4}
+L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction---CADE 28, Lecture Notes in Comput. Sci., 12699, Springer, 2021, pp.~625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{FO}
+S. Friedland and G. Ottaviani,
+\emph{The number of singular vector tuples and uniqueness of best rank-one approximation of tensors},
+Found. Comput. Math., 14 (2014), pp.~1209--1242,
+\mbox{\href{https://doi.org/10.1007/s10208-014-9194-z}{doi:10.1007/s10208-014-9194-z}}.
+
+\bibitem{Kolda}
+T. G. Kolda,
+\emph{Orthogonal tensor decompositions},
+SIAM J. Matrix Anal. Appl., 23 (2001), pp.~243--255,
+\href{https://doi.org/10.1137/S0895479800368354}{doi:10.1137/S0895479800368354}.
+
+\bibitem{LSW}
+J. Lebl, A. Shakeel, and N. Wallach,
+\emph{Local distinguishability of generic unentangled orthonormal bases},
+Phys. Rev. A, 93 (2016), 012330,
+\href{https://doi.org/10.1103/PhysRevA.93.012330}{doi:10.1103/PhysRevA.93.012330}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20), ACM, 2020, pp.~367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Ribot}
+\'A. Ribot,
+\emph{Unifying singular value decompositions of tensors via aligned orthogonality},
+preprint, 2026,
+\href{https://arxiv.org/abs/2608.03202}{arXiv:2608.03202}.
+
+\bibitem{RHST}
+\'A. Ribot, E. Horobe\c{t}, A. Seigal, and E. T. Turatti,
+\emph{Decomposing tensors via rank-one approximations},
+SIAM J. Matrix Anal. Appl., 47 (2026), pp.~282--307,
+\href{https://doi.org/10.1137/24M1715106}{doi:10.1137/24M1715106}.
+
+\bibitem{SC}
+A. Stegeman and P. Comon,
+\emph{Subtracting a best rank-1 approximation may increase tensor rank},
+Linear Algebra Appl., 433 (2010), pp.~1276--1300,
+\href{https://doi.org/10.1016/j.laa.2010.06.027}{doi:10.1016/j.laa.2010.06.027}.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+Lemma 10.116.1 (Dimension of finite type algebras over fields, reprise),
+\href{https://stacks.math.columbia.edu/tag/07NB}{Tag 07NB}.
+\end{thebibliography}
+
+\end{document}

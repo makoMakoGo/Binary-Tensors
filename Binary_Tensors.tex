@@ -95,7 +95,15 @@ bipartite covering, hypercube, dimension.\\
 In a matrix singular value decomposition, subtracting any rank-one
 summand leaves the remaining singular vector pairs unchanged, so
 deflation via critical rank-one approximations is independent of the
-order in which terms are removed. For tensors of order three or higher,
+order in which terms are removed. For higher-order tensors, the analogues
+of singular vector pairs are singular vector tuples, whose number for
+generic complex tensors was determined by Friedland and
+Ottaviani~\cite{FO}. Even a best rank-one approximation can behave
+unexpectedly under deflation. Stegeman and Comon~\cite{SC} showed that
+subtracting one from a generic real $2\times2\times2$ tensor of rank two
+leaves a tensor of rank three.
+
+Here we study a different aspect of deflation. For tensors of order three or higher,
 successive subtraction of critical rank-one approximations depends in
 general on the order of deflation. Ribot, Horobe\c{t}, Seigal, and
 Turatti~\cite[Theorem~1.2]{RHST} proved that a tensor decomposition is
@@ -105,6 +113,15 @@ at least two modes. Because the pair of orthogonal modes may vary from
 one pair of summands to another, the geometry of the resulting variety
 exhibits rich combinatorial structure even when every factor space has
 dimension two.
+
+In the terminology of Kolda~\cite[Section~3.1]{Kolda}, two rank-one
+tensors are orthogonal if their factors are orthogonal in at least one
+mode and completely orthogonal if this holds in every mode.
+Boralevi, Draisma, Horobe\c{t}, and Robeva~\cite{BDHR} showed that
+tensors admitting completely orthogonal decompositions form a real
+algebraic variety defined by equations of degree at most four.
+In the binary case, complete orthogonality allows at most two nonzero
+summands, whereas two-orthogonality allows exponentially many.
 
 Fix $d\ge3$, put $V=(\R^2)^{\otimes d}$, and set $N=2^{d-1}$ and
 $b=N-d+1$. Let $\{\e_0,\e_1\}$ denote the standard orthonormal basis of
@@ -437,6 +454,12 @@ times with only one sign, as these arise naturally when restricting to a
 subset of rows. We denote by $M$ the total number of distinct symbols
 occurring in the table (ignoring signs).
 
+Chen and \DJ{}okovi\'c~\cite{CD} use a similar pairing of symbols in
+formally orthogonal matrices for multiqubit product states. Their
+orthogonality condition requires at least one conflict per pair of
+rows. Thus our double-conflict condition is equivalent to formal
+orthogonality after deletion of any one column.
+
 A \emph{cover} of a signed table is a set of signed symbols that uses at
 most one sign of each symbol and meets every row of the table. Write
 $\tau$ for the minimum cardinality of a cover. One always has
@@ -682,6 +705,13 @@ determines the exact length threshold above which every binary
 two-orthogonal decomposition is basis-aligned. We include the short
 proof of the hypercube lemma to make the equality characterization
 self-contained.
+
+At length $N$, deleting one mode leaves an orthonormal product basis
+of $(\R^2)^{\otimes(d-1)}$. In the complex setting, Lebl, Shakeel,
+and Wallach~\cite{LSW} encode such bases by admissible edge colorings
+of a hypercube and determine the maximum number of colors. Here we
+also need to treat incomplete orthogonal families. We use connectivity
+after vertex deletion to force a common basis in each mode.
 
 \begin{lemma}\label{lem:cube}
 Deleting fewer than $m$ vertices from $Q_m$ leaves a connected graph.
@@ -980,8 +1010,9 @@ $d\ge4$.
 
 \section*{Formal verification and supplementary material}
 
-The accompanying supplement contains Lean~4.19.0 source files built
-against mathlib~v4.19.0, together with a compilation script and
+The accompanying supplement contains source files for
+Lean~4.19.0~\cite{Lean4} with mathlib~v4.19.0~\cite{Mathlib},
+together with a compilation script and
 verification log. Table~\ref{tab:lean} maps the main results of this
 article to their top-level declarations in the formalization.
 
@@ -1024,13 +1055,55 @@ covering argument and its tensor applications, to draft and revise the
 manuscript, and to write and debug the Lean formalization. The
 accompanying log records the kernel checks performed by Lean.
 
-\begin{thebibliography}{9}
-\small
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BDHR}
+A. Boralevi, J. Draisma, E. Horobe\c{t}, and E. Robeva,
+\emph{Orthogonal and unitary tensor decomposition from an algebraic perspective},
+Israel J. Math., 222 (2017), pp.~223--260,
+\mbox{\href{https://doi.org/10.1007/s11856-017-1588-6}{doi:10.1007/s11856-017-1588-6}}.
+
 \bibitem{Chen}
 Y.-C. Chen,
 \emph{Super connectivity of $k$-regular interconnection networks},
 Appl. Math. Comput., 217 (2011), pp.~8489--8494,
 \href{https://doi.org/10.1016/j.amc.2011.03.051}{doi:10.1016/j.amc.2011.03.051}.
+
+\bibitem{CD}
+L. Chen and D. \v{Z}. \DJ{}okovi\'c,
+\emph{Multiqubit UPB: the method of formally orthogonal matrices},
+J. Phys. A: Math. Theor., 51 (2018), 265302,
+\href{https://doi.org/10.1088/1751-8121/aac53b}{doi:10.1088/1751-8121/aac53b}.
+
+\bibitem{Lean4}
+L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction---CADE 28, Lecture Notes in Comput. Sci., 12699, Springer, 2021, pp.~625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{FO}
+S. Friedland and G. Ottaviani,
+\emph{The number of singular vector tuples and uniqueness of best rank-one approximation of tensors},
+Found. Comput. Math., 14 (2014), pp.~1209--1242,
+\mbox{\href{https://doi.org/10.1007/s10208-014-9194-z}{doi:10.1007/s10208-014-9194-z}}.
+
+\bibitem{Kolda}
+T. G. Kolda,
+\emph{Orthogonal tensor decompositions},
+SIAM J. Matrix Anal. Appl., 23 (2001), pp.~243--255,
+\href{https://doi.org/10.1137/S0895479800368354}{doi:10.1137/S0895479800368354}.
+
+\bibitem{LSW}
+J. Lebl, A. Shakeel, and N. Wallach,
+\emph{Local distinguishability of generic unentangled orthonormal bases},
+Phys. Rev. A, 93 (2016), 012330,
+\href{https://doi.org/10.1103/PhysRevA.93.012330}{doi:10.1103/PhysRevA.93.012330}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP '20), ACM, 2020, pp.~367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 
 \bibitem{Ribot}
 \'A. Ribot,
@@ -1043,6 +1116,12 @@ preprint, 2026,
 \emph{Decomposing tensors via rank-one approximations},
 SIAM J. Matrix Anal. Appl., 47 (2026), pp.~282--307,
 \href{https://doi.org/10.1137/24M1715106}{doi:10.1137/24M1715106}.
+
+\bibitem{SC}
+A. Stegeman and P. Comon,
+\emph{Subtracting a best rank-1 approximation may increase tensor rank},
+Linear Algebra Appl., 433 (2010), pp.~1276--1300,
+\href{https://doi.org/10.1016/j.laa.2010.06.027}{doi:10.1016/j.laa.2010.06.027}.
 
 \bibitem{Stacks}
 The Stacks Project Authors,
