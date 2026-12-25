@@ -77,9 +77,9 @@ theorem gramPair (F : Frame I) (hf : orth F) (u v : W I) (j : I) (a b : B) :
   rw [if_neg e]; symm
   apply prod_eq_zero (mem_univ j); simp [f,e]
 
-theorem gramRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) (j : I) (a b : B) :
+theorem gramRotAt (F : Frame I) (hf : orth F) (c : V I) (j : I)
+    (sep : ∀ u v, c u ≠ 0 → c v ≠ 0 → (∀ k, k ≠ j → u k = v k) → u = v) (a b : B) :
     A (rot F c) j a b = ∑ u, c u ^ 2 * (F j (u j) a * F j (u j) b) := by
-  obtain ⟨s,hs⟩ := mc
   unfold A rot
   have aux : ∀ z : W I,
       (if z j=a then (∑ w, c w * simple F w z) *
@@ -104,19 +104,27 @@ theorem gramRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) (j : I) (a b
   have diff : ∃ k, k ≠ j ∧ u k ≠ v k := by
     apply Classical.byContradiction; intro fail
     push_neg at fail
-    exact ne (oneParity ((hs u cu).trans (hs v cv).symm) fail).symm
+    exact ne (sep u v cu cv fail).symm
   obtain ⟨k,n,df⟩ := diff
   apply mul_eq_zero_of_right
   apply prod_eq_zero (mem_univ k);simp [n,df]
 
+theorem gramRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) (j : I) (a b : B) :
+    A (rot F c) j a b = ∑ u, c u ^ 2 * (F j (u j) a * F j (u j) b) := by
+  obtain ⟨s,hs⟩ := mc
+  exact gramRotAt F hf c j (fun u v hu hv => oneParity ((hs u hu).trans (hs v hv).symm)) a b
 
+def gap (c : V I) (j : I) : ℝ :=
+  (∑ u, c u ^ 2 * (if u j=0 then (1:ℝ) else 0)) -
+  (∑ u, c u ^ 2 * (if u j=1 then (1:ℝ) else 0))
 
-theorem eigenRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) :
-    ∃ δ, eigen (rot F c) F δ := by
+theorem eigenRotAt (F : Frame I) (hf : orth F) (c : V I) (j : I)
+    (sep : ∀ u v, c u ≠ 0 → c v ≠ 0 → (∀ k, k ≠ j → u k = v k) → u = v) (a k : B) :
+    (∑ b, D (rot F c) j a b * F j k b) = (gap c j * signB k) * F j k a := by
   let l := fun j k => ∑ u, c u ^ 2 * (if u j=k then (1:ℝ) else 0)
-  have ax : ∀ j a k, (∑ b, A (rot F c) j a b * F j k b) = l j k * F j k a := by
-    intro j a k
-    simp_rw [gramRot F hf c mc,sum_mul]
+  have ax : ∀ a k, (∑ b, A (rot F c) j a b * F j k b) = l j k * F j k a := by
+    intro a k
+    simp_rw [gramRotAt F hf c j sep,sum_mul]
     rw [sum_comm]
     unfold l;rw [sum_mul]
     apply sum_congr rfl;intro u _
@@ -128,19 +136,23 @@ theorem eigenRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) :
       by rw [hf,if_neg n,mul_zero]
     rw [mul_sum] at e
     refine Eq.trans ?_ e;apply sum_congr rfl;intro b _;ring
-  have tr : ∀ j, A (rot F c) j 0 0 + A (rot F c) j 1 1 = l j 0 + l j 1 := by
-    intro j
-    unfold l;rw [gramRot F hf c mc,gramRot F hf c mc,←sum_add_distrib,←sum_add_distrib]
+  have tr : A (rot F c) j 0 0 + A (rot F c) j 1 1 = l j 0 + l j 1 := by
+    unfold l;rw [gramRotAt F hf c j sep,gramRotAt F hf c j sep,←sum_add_distrib,←sum_add_distrib]
     apply sum_congr rfl;intro u _
     rw [←mul_add,←mul_add]
     have e := hf j (u j) (u j)
     rw [Fin.sum_univ_two,if_pos rfl] at e
     rw [e];generalize u j = b;fin_cases b <;> norm_num
-  refine ⟨fun j => l j 0 - l j 1,?_⟩
-  intro j a k
+  change _ = ((l j 0 - l j 1) * signB k) * F j k a
   simp only [D,sub_mul,ite_mul,zero_mul,sum_sub_distrib,tr,Finset.sum_ite_eq,mem_univ,
     if_true,mul_assoc,←mul_sum,ax]
   fin_cases k <;> norm_num [signB] <;> ring
+
+theorem eigenRot (F : Frame I) (hf : orth F) (c : V I) (mc : mono c) :
+    ∃ δ, eigen (rot F c) F δ := by
+  obtain ⟨s,hs⟩ := mc
+  exact ⟨gap c, fun j => eigenRotAt F hf c j
+    (fun u v hu hv => oneParity ((hs u hu).trans (hs v hv).symm))⟩
 
 theorem unique (F : Frame I) (hf : orth F) (c : V I) (u : W I) :
     ∑ z, rot F c z * simple F u z = c u := by
@@ -233,4 +245,3 @@ theorem criterion (F : Frame I) (hf : orth F) (c : V I) (δ : I → ℝ)
   exact ⟨⟨closureMinor _,fun m _ hp => hp _ (a (b m))⟩, b,fun mc => alignedMinor _ (a mc)⟩
 #print axioms closureMinor
 #print axioms criterion
-

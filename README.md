@@ -4,6 +4,7 @@
 
 - 论文 PDF：[Binary_Tensors.pdf](./Binary_Tensors.pdf)
 - LaTeX 源码：[Binary_Tensors.tex](./Binary_Tensors.tex)
+- aiXiv 版：[论文 PDF](./Binary_Tensors_aiXiv.pdf) 与 [LaTeX 源码](./Binary_Tensors_aiXiv.tex)
 - Lean 4 形式化验证：[Binary_Tensors_Lean/](./Binary_Tensors_Lean/)（Lean 4.19.0 + mathlib v4.19.0，无 `sorry`、无额外公理）
 
 ---
@@ -55,10 +56,15 @@ SIMAX 原论文提出了核心猜想 **Conjecture 4.13**（原文只验算了 $d
    - 只要项数 $r > b = 2^{d-1} - d + 1$，所有维度的正交图都必然连通，**不可能**拆出独立坐标系，分解自动基对齐；
    - 刚好降到临界长度 $r = b$ 时，第一次出现非对齐分解；对 $d \ge 4$，本文给出了此时所有非对齐分解的**唯一标准型**（恰好一个维度不连通且恰有 2 个连通块），其闭包维数为 $N + 2$。
 
-5. **外面一定还粘着至少另一块独立分量（Proposition 5.1）**
-   虽然最高维分量唯一，但 $W$ 对所有 $d \ge 3$ 都不是不可约的。本文利用一个 $\mathrm{SO}(2)^d$-等变的多项式障碍（由各模态展开矩阵 $T_{(j)}T_{(j)}^{\mathsf{T}}$ 构造）分离出极简两项反例
-   $$T_* = \boldsymbol{e}_0^{\otimes d} + \boldsymbol{e}_1^{\otimes(d-1)} \otimes (\boldsymbol{e}_0 + \boldsymbol{e}_1) \notin X_{\mathrm{even}},$$
-   并结合临界标准型证明 **$W$ 至少存在第二个异于 $X_{\mathrm{even}}$、且维数不小于 $2^{d-1}+2$ 的不可约分量**（在 $d=3$ 时恰好取紧到原论文给出的 6 维分量）。
+5. **次高维不可约分量与长度过滤的维数平台（Proposition 5.1、Corollary 5.2）**
+
+   固定一个模态 $j$，在其余 $d-1$ 个模态上取全部 $q=2^{d-2}$ 个偶权字，并让每一项在模态 $j$ 的向量独立变化。这个族的闭包 $Y_j$ 有 $q$ 个系数、$q$ 个自由模态的角度和 $d-1$ 个公共基的角度。由 Proposition 2.2 得到
+   $$\dim Y_j=q+q+(d-1)=N+d-1.$$
+
+   在指定模态上对中心化 Gram 矩阵作张量积，在其余模态上取单位矩阵，所得多项式子式可以区分每一对 $Y_j,Y_k$，也能将它们与 $X_{\mathrm{even}}$ 区分开。结合 Theorem 1.1 的上界和不可约闭集的维数比较，得到至少 $d$ 个互异的次高维不可约分量。由于 $Y_j\subseteq W_{N/2}\subseteq W_s\subseteq W_{N-1}$，对所有 $N/2\le s<N$ 都有
+   $$\dim W_s=N+d-1.$$
+
+   $d\ge4$ 时，产生这些分量的长度 $N/2$ 小于临界长度 $b$。Corollary 4.3 中的 $N+2$ 则是长度恰为 $b$ 的非对齐族闭包的维数。
 
 6. **4 阶张量（$2\times 2\times 2\times 2$）的完整维数表（Proposition 5.3）**
    完整算出 $d=4$ 下所有长度 $r=1,\dots,8$ 的最大连通块数 $M_r$ 与层维数 $\dim W_r$：
@@ -81,7 +87,7 @@ SIMAX 原论文提出了核心猜想 **Conjecture 4.13**（原文只验算了 $d
 - **Section 2（Graphical descriptions and expected dimension）**：建立实仿射 Zariski 框架，证明所有二元合法图描述均达到期望维数 $r + \sum c_j$（Proposition 2.2，Corollary 2.3）。
 - **Section 3（Signed tables and proof of Theorem 1.2）**：将二部图组翻译为带符号表（signed table），引入最小覆盖数 $\tau$，通过“归一化 → 单列删除与单点重叠抵消 → 活跃符号二次平均”证明核心覆盖界 $r + M \le 2^{d-1} + \tau$（Lemma 3.2），进而推出 Theorem 1.2 及取等充要条件。
 - **Section 4（A sharp threshold for basis alignment）**：结合超立方体 $Q_{d-1}$ 的连通性与超连通性（Lemma 4.1），确定基对齐的精确长度阈值 $b = 2^{d-1} - d + 1$ 与临界标准型（Theorem 4.2，Corollary 4.3）。
-- **Section 5（Geometry of the binary two-orthogonal variety）**：汇合前文完成 Theorem 1.1 证明；构造 $\mathrm{SO}(2)^d$-等变障碍证明可约性与第二分量维数下界 $N+2$（Proposition 5.1）；给出 $d=4$ 完整维数序列（Proposition 5.3）。
+- **Section 5（Geometry of the binary two-orthogonal variety）** 证明 Theorem 1.1，构造次高维分量并推出一般维数平台，给出普通秩为 2、最短二正交长度为 4 的例子和四阶维数序列，讨论泛型可识别性的适用范围。
 
 ---
 
@@ -90,7 +96,9 @@ SIMAX 原论文提出了核心猜想 **Conjecture 4.13**（原文只验算了 $d
 ```text
 .
 ├── Binary_Tensors.tex          # 论文 LaTeX 源码
-├── Binary_Tensors.pdf          # 编译好的最新 PDF（13 页）
+├── Binary_Tensors.pdf          # 普通版 PDF（15 页）
+├── Binary_Tensors_aiXiv.tex    # aiXiv 版 LaTeX 源码
+├── Binary_Tensors_aiXiv.pdf    # aiXiv 版 PDF（15 页）
 ├── Binary_Tensors_Lean/        # Lean 4 形式化证明源码、校验脚本与验证日志
 │   ├── README.md               # Lean 证明说明与定理对照表
 │   ├── SHA256SUMS              # 补充材料文件完整性校验清单
@@ -106,8 +114,8 @@ SIMAX 原论文提出了核心猜想 **Conjecture 4.13**（原文只验算了 $d
 
 ### 编译论文 PDF
 ```bash
-pdflatex Binary_Tensors.tex
-pdflatex Binary_Tensors.tex
+latexmk -pdf Binary_Tensors.tex
+latexmk -pdf Binary_Tensors_aiXiv.tex
 ```
 
 ### 校验与复现 Lean 4 形式化证明
@@ -137,7 +145,8 @@ grep 'depends on axioms' reproduced.log
 | Lemma 3.2（带符号表覆盖界） | `Binary.Tab.coverBound` |
 | Lemma 4.1 & Theorem 4.2（基对齐阈值与临界结构） | `Cube.cubeCut`, `Binary.Tab.alignment`, `Family.long` |
 | Corollary 4.3（临界非对齐轨迹维数） | `Binary.Tab.critical` |
-| Proposition 5.1（第二不可约分量与维数下界） | `Family.secondComponent` |
+| Proposition 5.1（至少 $d$ 个次高维不可约分量） | `Family.submaximalComponents` |
+| Corollary 5.2（一般维数平台） | `Family.plateau` |
 | Proposition 5.3（4 阶完整维数表） | `OrderFour.table` |
 
 ---
@@ -146,5 +155,6 @@ grep 'depends on axioms' reproduced.log
 
 - Á. Ribot, E. Horobeț, A. Seigal, and E. T. Turatti, *Decomposing tensors via rank-one approximations*, SIAM J. Matrix Anal. Appl., 47 (2026), pp. 282–307, [doi:10.1137/24M1715106](https://doi.org/10.1137/24M1715106).
 - Á. Ribot, *Unifying singular value decompositions of tensors via aligned orthogonality*, preprint, 2026, [arXiv:2608.03202](https://arxiv.org/abs/2608.03202).
+- N. Alon, *On bipartite coverings of graphs and multigraphs*, [arXiv:2307.16784](https://arxiv.org/abs/2307.16784).
 - Y.-C. Chen, *Super connectivity of $k$-regular interconnection networks*, Appl. Math. Comput., 217 (2011), pp. 8489–8494, [doi:10.1016/j.amc.2011.03.051](https://doi.org/10.1016/j.amc.2011.03.051).
 - The Stacks Project Authors, *The Stacks Project*, Lemma 10.116.1, [Tag 07NB](https://stacks.math.columbia.edu/tag/07NB).

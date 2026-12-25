@@ -1,4 +1,4 @@
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
 [checking] Cover.lean
 [checking] Cut.lean
 [checking] Induction.lean
@@ -73,6 +73,20 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 'Family.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Family.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Family.allDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] StrictDimension.lean
+'Aff.equalOfInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] MaskedGram.lean
+'Gram.minorOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] HalfFamily.lean
+'Family.halfDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] HalfWitness.lean
+'Witness.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] HalfSupport.lean
+'Family.halfSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.halfOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Submaximal.lean
+'Family.submaximalComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
 [checking] CoreCheck.lean
 Binary.Conjecture413 {X I : Type} (R : Finset X) (D : Finset I) (G : I → X → X → Prop) (hr : R.Nonempty)
   (hd : 2 ≤ D.card) (sym : ∀ j ∈ D, ∀ (x y : X), G j x y → G j y x)
@@ -221,4 +235,19 @@ Family.main {m : ℕ} (hm : 2 ≤ m) :
 Family.stabilization {I : Type} {D : Finset I} (hd : 2 ≤ D.card) :
   Family.allLengths D = Family.unrestricted D (2 ^ (D.card - 1))
 Family.allDimension {m : ℕ} (hm : 2 ≤ m) : Aff.dimEq (Family.allLengths (Family.Dm m)) (2 ^ m + (m + 1))
+Aff.equalOfInclusion {ι : Type} {S T : Set (Aff.E ι)} {n : ℕ} (cl : Aff.zcl S = S) (pr : Aff.primeSet T) (inc : S ⊆ T)
+  (lo : Aff.lower S n) (hi : Aff.upper T n) : T = S
+Gram.minorOn {I : Type} [Fintype I] [DecidableEq I] {S : Finset I} {T : Jac.V I}
+  (h : T ∈ Aff.zcl {t | Gram.supported S t}) (u v : Gram.W I) : T u * Gram.applyOn S T v - T v * Gram.applyOn S T u = 0
+Family.halfDimension {m : ℕ} (hm : 2 ≤ m) (j : { x // x ∈ Family.Dm m }) :
+  Aff.primeSet (Family.half j) ∧ Aff.dimEq (Family.half j) (2 ^ m + m)
+Family.submaximalComponents {m : ℕ} (hm : 2 ≤ m) :
+  Fintype.card { x // x ∈ Family.Dm m } = m + 1 ∧
+    Function.Injective Family.half ∧
+      ∀ (j : { x // x ∈ Family.Dm m }),
+        Aff.component (Family.unrestricted (Family.Dm m) (2 ^ m)) (Family.half j) ∧
+          Family.half j ≠ Family.top m ∧
+            Aff.dimEq (Family.half j) (2 ^ m + m) ∧ Family.half j ⊆ Family.unrestricted (Family.Dm m) (2 ^ (m - 1))
+Family.plateau {m : ℕ} (hm : 2 ≤ m) {s : ℕ} (lo : 2 ^ (m - 1) ≤ s) (hi : s < 2 ^ m) :
+  Aff.dimEq (Family.unrestricted (Family.Dm m) s) (2 ^ m + m)
 [ok] All source files checked.

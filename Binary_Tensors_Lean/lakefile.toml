@@ -9,4 +9,4 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "CoreCheck"
-roots = ["Cover", "Cut", "Induction", "Equality", "Cube", "Threshold", "Four", "Sharp", "Parity", "Jacobian", "Variation", "Gram", "Unique", "Outside", "Geometry", "Charts", "Dense", "Patterns", "Filtration", "Plane", "Tensors", "Common", "Alignment", "Components", "Applications", "Separation", "BoundaryFamily", "Other", "Arbitrary", "CoreCheck"]
+roots = ["Cover", "Cut", "Induction", "Equality", "Cube", "Threshold", "Four", "Sharp", "Parity", "Jacobian", "Variation", "Gram", "Unique", "Outside", "Geometry", "Charts", "Dense", "Patterns", "Filtration", "Plane", "Tensors", "Common", "Alignment", "Components", "Applications", "Separation", "BoundaryFamily", "Other", "Arbitrary", "StrictDimension", "MaskedGram", "HalfFamily", "HalfWitness", "HalfSupport", "Submaximal", "CoreCheck"]

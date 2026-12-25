@@ -1,3 +1,4 @@
+import Submaximal
 import Arbitrary
 import Four
 import Sharp
@@ -55,3 +56,8 @@ import Variation
 #check Family.main
 #check Family.stabilization
 #check Family.allDimension
+#check Aff.equalOfInclusion
+#check Gram.minorOn
+#check Family.halfDimension
+#check Family.submaximalComponents
+#check Family.plateau
