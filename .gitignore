@@ -1,0 +1,22 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!Binary_Tensors_Lean/Lean.log
+*.nav
+*.out
+*.pdf
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Packaged archives (source tracked in Binary_Tensors_Lean/)
+*.zip
+
+# Lean build artifacts (if compiled locally)
+Binary_Tensors_Lean/.lake/
+Binary_Tensors_Lean/reproduced.log

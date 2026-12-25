@@ -1,0 +1,224 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+[checking] Cover.lean
+[checking] Cut.lean
+[checking] Induction.lean
+'Binary.Tab.coverBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Equality.lean
+'Binary.Conjecture413' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Cube.lean
+[checking] Threshold.lean
+'Binary.Tab.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Tab.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Four.lean
+'Binary.Tab.fourUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Examples.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Sharp.lean
+'Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.topTwoCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Parity.lean
+'Binary.Tab.sameParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Jacobian.lean
+'Jac.Frames.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jac.Frames.trivialKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Variation.lean
+'Jac.Frames.fullTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Gram.lean
+'Gram.closureMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Unique.lean
+'Gram.matchTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.sameTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Outside.lean
+'Outside.notClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside.twoTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Geometry.lean
+'Aff.lowerImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aff.upperImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aff.upperUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aff.primeImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Charts.lean
+'Jac.Frames.chartDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Dense.lean
+'Jac.Frames.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Patterns.lean
+'Binary.Tab.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Filtration.lean
+'Family.maxFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Plane.lean
+'Plane.splitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Tensors.lean
+'Family.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.binaryDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Common.lean
+'Family.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Alignment.lean
+'Family.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Components.lean
+'Family.topDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.unionTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.uniqueComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Applications.lean
+'Binary.Tab.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderFour.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Separation.lean
+'Family.topParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] BoundaryFamily.lean
+'Family.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Other.lean
+'Family.secondComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] Arbitrary.lean
+'Family.lengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.allDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+[checking] CoreCheck.lean
+Binary.Conjecture413 {X I : Type} (R : Finset X) (D : Finset I) (G : I → X → X → Prop) (hr : R.Nonempty)
+  (hd : 2 ≤ D.card) (sym : ∀ j ∈ D, ∀ (x y : X), G j x y → G j y x)
+  (bip : ∃ b, ∀ j ∈ D, ∀ (x y : X), G j x y → b x j ≠ b y j)
+  (twice : ∀ x ∈ R, ∀ y ∈ R, x ≠ y → ∃ i ∈ D, ∃ j ∈ D, i ≠ j ∧ G i x y ∧ G j x y) :
+  let M := ∑ j ∈ D, (Finset.image (Binary.connectedSet G j) R).card;
+  R.card + M ≤ 2 ^ (D.card - 1) + D.card ∧ (R.card + M = 2 ^ (D.card - 1) + D.card ↔ R.card = 2 ^ (D.card - 1))
+Binary.Tab.Two {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) : Prop
+Binary.Tab.Bound {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) : Prop
+Binary.connectedSet {X I : Type} (G : I → X → X → Prop) (j : I) (x : X) : Set X
+Binary.Tab.alignment {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (r : 2 ^ (D.card - 1) < R.card + (D.card - 1)) (j : I) : j ∈ D → ∀ x ∈ R, ∀ y ∈ R, t.a x j = t.a y j
+Binary.Tab.boundary {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (hd : 4 ≤ D.card) (eq : R.card + (D.card - 1) = 2 ^ (D.card - 1)) {j : I} (hj : j ∈ D) (m : t.mixed R j) :
+  (Finset.image (fun x => t.a x j) R).card = 2 ∧ (∃ x, t.lone R j x) ∧ ∀ k ∈ D, k ≠ j → ¬t.mixed R k
+Binary.Tab.sameParity {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (hd : D.Nonempty) (r : 2 ^ (D.card - 1) < R.card + (D.card - 1)) (x : X) :
+  x ∈ R → ∀ y ∈ R, t.parity D x = t.parity D y
+Sharp.sharp {I : Type} [DecidableEq I] (S : Finset I) (d : 2 ≤ S.card) :
+  (Sharp.t true).Two (Sharp.words S) (Sharp.cols S) ∧
+    (Sharp.t true).mixed (Sharp.words S) none ∧
+      (Sharp.words S).card + ((Sharp.cols S).card - 1) = 2 ^ ((Sharp.cols S).card - 1)
+Sharp.topTwoCounts (d n : ℕ) (hd : 3 ≤ d) (hn : n = 2 ^ (d - 1) ∨ n + 1 = 2 ^ (d - 1)) :
+  (∀ {X J A : Type} (u : Binary.Tab X J A) (R : Finset X) (D : Finset J),
+      u.Two R D → R.Nonempty → D.card = d → R.card ≤ n → R.card + (u.M R D).card ≤ n + d) ∧
+    ∃ R D, D.card = d ∧ R.card = n ∧ (Sharp.t false).Two R D ∧ R.card + ((Sharp.t false).M R D).card = n + d
+Binary.Tab.fourUpper {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (hd : D.card = 4) (hr : R.Nonempty) : (t.M R D).card ≤ Binary.Tab.maximum4 R.card
+Examples.witness {r : ℕ} (lo : 1 ≤ r) (hi : r ≤ 8) :
+  (Examples.tb r).Two (Finset.range r) Examples.E ∧
+    ((Examples.tb r).M (Finset.range r) Examples.E).card = Binary.Tab.maximum4 r
+Jac.Frames.fullTangent {R I A : Type} [Fintype R] [Fintype I] [DecidableEq I] [DecidableEq R] (F : Jac.Frames R I A)
+  [Nonempty I] :
+  ∃ q,
+    q ≠ 0 ∧
+      (∃ p, (MvPolynomial.eval p) q ≠ 0) ∧
+        ∀ (p : R → ℝ),
+          (MvPolynomial.eval p) q ≠ 0 →
+            ∀ (du : R → ℝ) (da : A → ℝ), (∀ (z : I → Fin 2), HasDerivAt (F.path p du da z) 0 0) → du = 0 ∧ da = 0
+Gram.criterion {I : Type} [Fintype I] [DecidableEq I] (F : Gram.Frame I) (hf : Gram.orth F) (c : Jac.V I) (δ : I → ℝ)
+  (ev : Gram.eigen (Gram.rot F c) F δ) (nz : ∀ (i : I), δ i ≠ 0) :
+  (Gram.closure (Gram.rot F c) ↔ Gram.minors (Gram.rot F c)) ∧ (Gram.minors (Gram.rot F c) ↔ Gram.mono c)
+Gram.sameTerms {I : Type} [Fintype I] [DecidableEq I] (F G : Gram.Frame I) (c d : Jac.V I) (hf : Gram.orth F)
+  (hg : Gram.orth G) (mc : Gram.mono c) (md : Gram.mono d) (eq : Gram.rot F c = Gram.rot G d) (δ : I → ℝ)
+  (e : Gram.eigen (Gram.rot F c) F δ) (nz : ∀ (i : I), δ i ≠ 0) : Gram.terms F c = Gram.terms G d
+Outside.twoTerms {I : Type} [Fintype I] [DecidableEq I] (j : I) (many : ∀ (i : I), ∃ k, k ≠ i ∧ k ≠ j) :
+  Outside.T j = Jac.tensor Outside.left + Jac.tensor (Outside.right j) ∧
+    ∀ (i : I), ∃ k, k ≠ i ∧ Outside.left k ⬝ᵥ Outside.right j k = 0
+Outside.notClosure {I : Type} [Fintype I] [DecidableEq I] (j : I) (many : ∀ (i : I), ∃ k, k ≠ i ∧ k ≠ j) :
+  ¬Gram.closure (Outside.T j)
+def Binary.connectedSet : {X I : Type} → (I → X → X → Prop) → I → X → Set X :=
+fun {X I} G j x => {y | Relation.ReflTransGen (G j) x y}
+def Binary.Tab.Two : {X I A : Type} → Binary.Tab X I A → Finset X → Finset I → Prop :=
+fun {X I A} t R D => ∀ x ∈ R, ∀ y ∈ R, x ≠ y → ∀ (i : I), ∃ j ∈ D, j ≠ i ∧ t.clash x y j
+def Binary.Tab.Bound : {X I A : Type} → Binary.Tab X I A → Finset X → Finset I → Prop :=
+fun {X I A} t R D =>
+  ∀ (C : Finset A) (o : A → Bool), t.Cover R D C o → 2 * (R.card + (t.M R D).card) ≤ 2 ^ D.card + 2 * C.card
+def Gram.closure : {I : Type} → [inst : Fintype I] → [inst : DecidableEq I] → Jac.V I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] T =>
+  ∀ (p : MvPolynomial (Gram.W I) ℝ),
+    (∀ (S : Jac.V I), Gram.aligned S → (MvPolynomial.eval S) p = 0) → (MvPolynomial.eval T) p = 0
+def Gram.aligned : {I : Type} → [inst : Fintype I] → [inst : DecidableEq I] → Jac.V I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] T => ∃ F c, Gram.orth F ∧ Gram.mono c ∧ Gram.rot F c = T
+def Gram.eigen : {I : Type} → [inst : Fintype I] → [inst : DecidableEq I] → Jac.V I → Gram.Frame I → (I → ℝ) → Prop :=
+fun {I} [Fintype I] [DecidableEq I] T F δ =>
+  ∀ (j : I) (a k : Gram.B), ∑ b, Gram.D T j a b * F j k b = δ j * Gram.signB k * F j k a
+def Jac.Frames.path : {R I A : Type} →
+  [inst : Fintype R] → [inst : Fintype I] → Jac.Frames R I A → (R → ℝ) → (R → ℝ) → (A → ℝ) → (I → Fin 2) → ℝ → ℝ :=
+fun {R I A} [Fintype R] [Fintype I] F w u a z s => ∑ r, (w r + s * u r) * ∏ j, F.factor a r z j s
+def Outside.T : {I : Type} → [inst : Fintype I] → [inst : DecidableEq I] → I → Jac.V I :=
+fun {I} [Fintype I] [DecidableEq I] j u =>
+  ((if u = Outside.x then 1 else 0) + if u = Outside.y j then 1 else 0) + if u = Outside.z then 1 else 0
+def Aff.zcl : {ι : Type} → Set (Aff.E ι) → Set (Aff.E ι) :=
+fun {ι} S => {x | ∀ (p : Aff.P ι), Aff.van S p → (MvPolynomial.eval x) p = 0}
+def Aff.free : {ι κ : Type} → Set (Aff.E ι) → (κ → Aff.P ι) → Prop :=
+fun {ι κ} S g => ∀ (p : Aff.P κ), (∀ x ∈ S, (MvPolynomial.eval (Aff.run g x)) p = 0) → p = 0
+def Aff.dimEq : {ι : Type} → Set (Aff.E ι) → ℕ → Prop :=
+fun {ι} S n => Aff.upper S n ∧ Aff.lower S n
+def Aff.upper : {ι : Type} → Set (Aff.E ι) → ℕ → Prop :=
+fun {ι} S n => ∀ {κ : Type} [inst : Fintype κ] (g : κ → Aff.P ι), Aff.free S g → Fintype.card κ ≤ n
+def Aff.lower : {ι : Type} → Set (Aff.E ι) → ℕ → Prop :=
+fun {ι} S n => ∃ κ x g, Fintype.card κ = n ∧ Aff.free S g
+def Aff.primeSet : {ι : Type} → Set (Aff.E ι) → Prop :=
+fun {ι} S => S.Nonempty ∧ ∀ (p q : Aff.P ι), Aff.van S (p * q) → Aff.van S p ∨ Aff.van S q
+def Aff.component : {ι : Type} → Set (Aff.E ι) → Set (Aff.E ι) → Prop :=
+fun {ι} W S =>
+  Aff.zcl S = S ∧ Aff.primeSet S ∧ S ⊆ W ∧ ∀ (Y : Set (Aff.E ι)), Aff.zcl Y = Y → Aff.primeSet Y → S ⊆ Y → Y ⊆ W → Y = S
+def Family.tensors : {I : Type} → Type → (D : Finset I) → ℕ → Set (Jac.V { x // x ∈ D }) :=
+fun {I} X D n =>
+  {T |
+    ∃ R u w,
+      R.Nonempty ∧
+        R.card ≤ n ∧
+          (∀ (x : X) (i : I), u x i ≠ 0) ∧
+            (∀ x ∈ R, ∀ y ∈ R, x ≠ y → ∀ (j : I), ∃ i ∈ D, i ≠ j ∧ u x i ⬝ᵥ u y i = 0) ∧
+              ∀ (z : { x // x ∈ D } → Fin 2), T z = ∑ r, w ↑r * ∏ i, u (↑r) (↑i) (z i)}
+def Family.W : {I : Type} → Type → (D : Finset I) → ℕ → Set (Aff.E ({ x // x ∈ D } → Fin 2)) :=
+fun {I} X D n => Aff.zcl (⋃ c, Family.piece c)
+def Family.top : (m : ℕ) → Set (Aff.E ({ x // x ∈ Family.Dm m } → Fin 2)) :=
+fun m => (Family.tab (Family.parityCode (Family.allR m))).locus (Family.allR m) (Family.Dm m) ⋯
+Binary.Tab.dimension {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (hd : D.Nonempty) : Aff.primeSet (t.locus R D h) ∧ Aff.dimEq (t.locus R D h) (R.card + (t.M R D).card)
+Family.maxFormula {X I : Type} [Fintype X] [Fintype I] (D : Finset I) (n k : ℕ) (hd : D.Nonempty)
+  (le : ∀ (c : Family.Index X D n), Family.score D ↑c ≤ k) (ex : ∃ c, Family.score D ↑c = k) :
+  Aff.dimEq (Family.W X D n) k
+Family.identification {X I : Type} [Fintype X] [Fintype I] (D : Finset I) (n : ℕ) :
+  Aff.zcl (Family.tensors X D n) = Family.W X D n
+Family.binaryDimension (m n : ℕ) (hm : 2 ≤ m) (hn : n = 2 ^ m ∨ n + 1 = 2 ^ m) :
+  Aff.dimEq (Aff.zcl (Family.tensors (Family.Words m) (Family.Dm m) n)) (n + (m + 1))
+Family.unionTop {m : ℕ} (hm : 2 ≤ m) {a : ℕ} (ha : 2 ^ m ≤ a + m) (hN : a ≤ 2 ^ m) :
+  Family.W (Family.Words m) (Family.Dm m) (2 ^ m) = Family.top m ∪ Family.W (Family.Words m) (Family.Dm m) a
+Family.uniqueComponent {m : ℕ} (hm : 2 ≤ m) :
+  let V := Aff.zcl (Family.tensors (Family.Words m) (Family.Dm m) (2 ^ m));
+  Aff.component V (Family.top m) ∧
+    ∀ (Y : Set (Aff.E ({ x // x ∈ Family.Dm m } → Fin 2))),
+      Aff.component V Y → Aff.lower Y (2 ^ m + (m + 1)) → Y = Family.top m
+Binary.Tab.critical {X I A : Type} (t : Binary.Tab X I A) (R : Finset X) (D : Finset I) (h : t.Two R D)
+  (hd : 4 ≤ D.card) (eq : R.card + (D.card - 1) = 2 ^ (D.card - 1)) {j : I} (hj : j ∈ D) (hm : t.mixed R j) :
+  Aff.primeSet (t.locus R D h) ∧ Aff.dimEq (t.locus R D h) (2 ^ (D.card - 1) + 2)
+Family.secondComponent {m : ℕ} (hm : 2 ≤ m) :
+  ∃ Y n,
+    Aff.component (Aff.zcl (Family.tensors (Family.Words m) (Family.Dm m) (2 ^ m))) Y ∧
+      Y ≠ Family.top m ∧ Aff.dimEq Y n ∧ 2 ^ m + 2 ≤ n
+OrderFour.table (n : ℕ) (lo : 1 ≤ n) (hi : n ≤ 8) :
+  Aff.dimEq (Aff.zcl (Family.tensors (Fin 8) OrderFour.D n)) (OrderFour.dim4 n)
+def Family.allLengths : {I : Type} → (D : Finset I) → Set (Jac.V { x // x ∈ D }) :=
+fun {I} D => Aff.zcl (⋃ n, ⋃ k, Family.tensors (Fin k) D n)
+def Family.unrestricted : {I : Type} → (D : Finset I) → ℕ → Set (Jac.V { x // x ∈ D }) :=
+fun {I} D n => Aff.zcl (⋃ k, Family.tensors (Fin k) D n)
+Family.lengthBound {X I : Type} {D : Finset I} (hd : 2 ≤ D.card) (R : Finset X) (hr : R.Nonempty) (u : X → I → Plane.V)
+  (nu : ∀ (x : X) (i : I), u x i ≠ 0) (ho : Family.pairwise R D u) : R.card ≤ 2 ^ (D.card - 1)
+Family.transfer {X Y I : Type} [Fintype Y] {D : Finset I} {n : ℕ} (hd : 2 ≤ D.card)
+  (hY : 2 ^ (D.card - 1) ≤ Fintype.card Y) : Family.tensors X D n ⊆ Family.tensors Y D n
+Family.pool {m : ℕ} (hm : 2 ≤ m) (n : ℕ) :
+  Family.unrestricted (Family.Dm m) n = Aff.zcl (Family.tensors (Family.Words m) (Family.Dm m) n)
+Family.main {m : ℕ} (hm : 2 ≤ m) :
+  let N := 2 ^ m;
+  let V := Family.unrestricted (Family.Dm m) N;
+  Aff.dimEq V (N + (m + 1)) ∧
+    Aff.dimEq (Family.unrestricted (Family.Dm m) (N - 1)) (N - 1 + (m + 1)) ∧
+      V = Family.top m ∪ Family.unrestricted (Family.Dm m) (N - m) ∧
+        Aff.component V (Family.top m) ∧
+          (∀ (Y : Set (Aff.E ({ x // x ∈ Family.Dm m } → Fin 2))),
+              Aff.component V Y → Aff.lower Y (N + (m + 1)) → Y = Family.top m) ∧
+            ∃ Y n, Aff.component V Y ∧ Y ≠ Family.top m ∧ Aff.dimEq Y n ∧ N + 2 ≤ n
+Family.stabilization {I : Type} {D : Finset I} (hd : 2 ≤ D.card) :
+  Family.allLengths D = Family.unrestricted D (2 ^ (D.card - 1))
+Family.allDimension {m : ℕ} (hm : 2 ≤ m) : Aff.dimEq (Family.allLengths (Family.Dm m)) (2 ^ m + (m + 1))
+[ok] All source files checked.
