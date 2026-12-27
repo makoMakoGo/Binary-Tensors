@@ -5,7 +5,7 @@ This supplement accompanies both the [standard manuscript](../Binary_Tensors.pdf
 | Paper | Lean statement | What the statement establishes |
 | --- | --- | --- |
 | Proposition 5.1 | [`Family.submaximalComponents`](./Submaximal.lean) | The map $j\mapsto Y_j$ is injective on $d$ modes. Each $Y_j$ is a component of $W$, has dimension $N+d-1$ and lies in $W_{N/2}$. |
-| Corollary 5.2 | [`Family.plateau`](./HalfFamily.lean) | For every $N/2\le s<N$, the dimension of $W_s$ is $N+d-1$. |
+| Corollary 5.2 | [`Family.plateau`](./HalfFamily.lean) | For every $N/2\le s\lt N$, the dimension of $W_s$ is $N+d-1$. |
 
 The code uses $m=d-1$ and $N=2^m$. Thus the length bound `2^(m-1)` is $N/2$, and the dimension `2^m+m` is $N+d-1$. The component count is a lower bound. The plateau concerns dimensions and leaves equality of the underlying closed sets undecided.
 

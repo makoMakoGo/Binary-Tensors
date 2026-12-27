@@ -46,7 +46,7 @@ W=X_{\mathrm{even}}\cup W_b,\qquad
 \dim W=N+d,\qquad \dim W_{N-1}=N+d-1.
 $$
 
-当 $r>b$ 时，所有分解都基对齐，适当选取坐标轴后支集包含于偶权字集。$X_{\mathrm{even}}$ 是唯一的最高维不可约分量。对 $d\ge4$，长度恰为 $b$ 的非对齐分解只有一个模态的图不连通，且该图恰有两个连通分量。这一临界族的闭包维数为 $N+2$（Corollary 4.3）。
+当 $r\gt b$ 时，所有分解都基对齐，适当选取坐标轴后支集包含于偶权字集。唯一的最高维不可约分量是 $X_{\mathrm{even}}$。对 $d\ge4$，长度恰为 $b$ 的非对齐分解只有一个模态的图不连通，且该图恰有两个连通分量。这一临界族的闭包维数为 $N+2$（Corollary 4.3）。
 
 ### 为什么只用一半的项就能达到次高维？
 
@@ -61,12 +61,12 @@ $$
 **Corollary 5.2** 由 $Y_j\subseteq W_{N/2}\subseteq W_s\subseteq W_{N-1}$ 以及两端维数相同，得到整个区间上的维数平台
 
 $$
-\dim W_s=N+d-1\qquad (2^{d-2}\le s<2^{d-1}).
+\dim W_s=N+d-1\qquad (2^{d-2}\le s\lt 2^{d-1}).
 $$
 
 ## 四阶例子
 
-当 $d=4$ 时，$N=8$，$b=5$。记 $M_r$ 为所有合法的 $r$ 项模式中连通分量总数的最大值。Proposition 5.3 给出下表。
+当 $d=4$ 时，最大长度为 $N=8$，基对齐的临界长度为 $b=5$。记 $M_r$ 为所有合法的 $r$ 项模式中连通分量总数的最大值。Proposition 5.3 给出下表。
 
 | 长度 $r$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
@@ -74,7 +74,7 @@ $$
 | 固定长度模式的最大维数 $r+M_r$ | 5 | 8 | 9 | **11** | **10** | 10 | 11 | 12 |
 | 过滤项维数 $\dim W_r$ | 5 | 8 | 9 | **11** | **11** | **11** | **11** | 12 |
 
-四项模式已经达到 11 维，五项模式最多只有 10 维。由于 $W_5$ 包含 $W_4$，最后一行取的是上一行从左到右的累计最大值。$W_4$ 到 $W_7$ 都是 11 维，单凭维数无法判断这些集合是否相等。
+四项模式已经达到 11 维，五项模式最多只有 10 维。由于 $W_5$ 包含 $W_4$，最后一行取的是上一行从左到右的累计最大值。从 $W_4$ 到 $W_7$ 都是 11 维，单凭维数无法判断这些集合是否相等。
 
 ## 二正交长度与普通秩
 
@@ -116,5 +116,5 @@ latexmk -pdf Binary_Tensors_aiXiv.tex
 - Á. Ribot, E. Horobeț, A. Seigal, and E. T. Turatti, *Decomposing tensors via rank-one approximations*, SIAM J. Matrix Anal. Appl., 47 (2026), pp. 282–307, [doi:10.1137/24M1715106](https://doi.org/10.1137/24M1715106).
 - Á. Ribot, *Unifying singular value decompositions of tensors via aligned orthogonality*, preprint, 2026, [arXiv:2608.03202](https://arxiv.org/abs/2608.03202).
 - N. Alon, *On bipartite coverings of graphs and multigraphs*, [arXiv:2307.16784](https://arxiv.org/abs/2307.16784).
-- Y.-C. Chen, *Super connectivity of $k$-regular interconnection networks*, Appl. Math. Comput., 217 (2011), pp. 8489–8494, [doi:10.1016/j.amc.2011.03.051](https://doi.org/10.1016/j.amc.2011.03.051).
+- Y.-C. Chen, *Super connectivity of k-regular interconnection networks*, Appl. Math. Comput., 217 (2011), pp. 8489–8494, [doi:10.1016/j.amc.2011.03.051](https://doi.org/10.1016/j.amc.2011.03.051).
 - The Stacks Project Authors, *The Stacks Project*, Lemma 10.116.1, [Tag 07NB](https://stacks.math.columbia.edu/tag/07NB).
