@@ -1,20 +1,32 @@
 # The dimension of the binary two-orthogonal tensor variety
 
-Supplementary Lean proofs for the accompanying manuscript. This directory is self-contained apart from the Lean toolchain, mathlib and its normal dependencies. The distribution includes source files, not precompiled project modules.
+This supplement accompanies both the [standard manuscript](../Binary_Tensors.pdf) and the [aiXiv edition](../Binary_Tensors_aiXiv.pdf). It contains the Lean sources, the [verification log](./Lean.log) and a [SHA-256 manifest](./SHA256SUMS). The two results on components and the length filtration have separate entry points.
+
+| Paper | Lean statement | What the statement establishes |
+| --- | --- | --- |
+| Proposition 5.1 | [`Family.submaximalComponents`](./Submaximal.lean) | The map $j\mapsto Y_j$ is injective on $d$ modes. Each $Y_j$ is a component of $W$, has dimension $N+d-1$ and lies in $W_{N/2}$. |
+| Corollary 5.2 | [`Family.plateau`](./HalfFamily.lean) | For every $N/2\le s<N$, the dimension of $W_s$ is $N+d-1$. |
+
+The code uses $m=d-1$ and $N=2^m$. Thus the length bound `2^(m-1)` is $N/2$, and the dimension `2^m+m` is $N+d-1$. The component count is a lower bound. The plateau concerns dimensions and leaves equality of the underlying closed sets undecided.
 
 ## Reproduction
 
-Use Lean 4.19.0 and mathlib v4.19.0. With elan installed, from the extracted directory run
+Use a clean copy of this directory in a temporary workspace, with [elan](https://github.com/leanprover/elan), Git and Bash available. The [toolchain file](./lean-toolchain) selects Lean 4.19.0 and [Lake configuration](./lakefile.toml) pins mathlib v4.19.0. From the copy, run the following commands in Bash. On Windows, use Git Bash with the Windows Lean toolchain.
 
-    lake update
-    lake exe cache get
-    lake env bash check.sh > reproduced.log 2>&1
-    tail -1 reproduced.log
-    grep 'depends on axioms' reproduced.log
+```bash
+set -e
+sha256sum -c SHA256SUMS
+lake update
+lake exe cache get
+lake env bash check.sh > reproduced.log 2>&1
+tail -n 1 reproduced.log
+grep -c '^\[checking\]' reproduced.log
+grep 'depends on axioms' reproduced.log | cut -d: -f2- | sort | uniq -c
+```
 
-The first two commands require network access. The script stops at the first failed compilation. It puts this directory first in LEAN_PATH, compiles each file in dependency order, then prints selected definitions and theorem types. The last line should read “[ok] All source files checked.” To verify file integrity before modifying the distribution, use sha256sum -c SHA256SUMS. The manifest covers every distributed file except itself.
+The manifest covers all 41 distributed files other than the manifest itself. Fetching dependencies and their compiled libraries requires network access. [check.sh](./check.sh) compiles the project modules in dependency order and stops on the first failure. It writes `.olean` files next to the sources. [CoreCheck.lean](./CoreCheck.lean) prints selected definitions and theorem statements.
 
-The included Lean.log records a run of check.sh under Git Bash on Windows with Lean 4.19.0. The check started in a fresh directory without project oleans. Lake resolved mathlib v4.19.0 (c44e0c8ee63ca166450922a373c7409c5d26b00b) and its dependencies, and the script used their compiled libraries on LEAN_PATH. All 36 project modules were checked. The 53 `#print axioms` reports, including supporting lemmas, list only propext, Classical.choice and Quot.sound. The proofs use no extra axioms, placeholders, native_decide or external solver.
+The recorded run used Git Bash on Windows, with mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` and no precompiled project modules. It ended with `[ok] All source files checked.` for 36 modules. All 53 `#print axioms` reports, including supporting lemmas, list only `propext`, `Classical.choice` and `Quot.sound`. The proofs use no additional axioms, placeholders, `native_decide` or external solvers.
 
 ## How the definitions correspond to the paper
 
@@ -34,14 +46,18 @@ The included Lean.log records a run of check.sh under Git Bash on Windows with L
 | Lemma 3.2 | Cover.lean, Cut.lean, Induction.lean | Binary.Tab.coverBound proves the doubled inequality for every consistent cover, including a minimum one. |
 | Lemma 4.1 and Theorem 4.2 | Cube.lean, Threshold.lean, Parity.lean, Sharp.lean, Common.lean, Alignment.lean | Cube.cubeCut is the separation version needed here. Binary.Tab.alignment, sameParity, holes and boundary describe long and critical tables. Sharp.sharp is the sharpness construction. Family.long embeds each long image closure in the even model, with a possible flip. |
 | Corollary 4.3 | Applications.lean | Binary.Tab.critical gives dimension and primality for every mixed critical table, m at least three. |
-| Proposition 5.1 | HalfFamily.lean, Gram.lean, MaskedGram.lean, HalfWitness.lean, HalfSupport.lean, StrictDimension.lean, Submaximal.lean | Family.halfDimension computes the dimension of each one-free-mode family. Gram.minorOn, Witness.separate, Family.halfSupport and Family.halfOutside separate its closure from the other families and the top component. Aff.equalOfInclusion proves maximality at equal dimension. Family.submaximalComponents combines component status, injectivity, dimension and containment in the length filtration. |
-| Corollary 5.2 | HalfFamily.lean | Family.plateau gives the dimension for every length bound from 2^(m-1) through 2^m-1, inclusive. |
+| Proposition 5.1 | [Submaximal.lean](./Submaximal.lean) | `Family.submaximalComponents` combines separation, maximality, dimension and containment in the filtration. |
+| Corollary 5.2 | [HalfFamily.lean](./HalfFamily.lean) | `Family.plateau` proves the dimension for every bound in the upper half of the filtration below $N$. |
 | Proposition 5.3 | Four.lean and Applications.lean | Binary.Tab.fourUpper and Examples.witness give all eight exact-length maxima. OrderFour.table proves the eight at-most-length dimensions using eight row names and four modes. This pool suffices by the general length bound. |
 
-With m = d - 1, the code for Family.half j fixes bit j to zero in the full parity code and assigns distinct labels to the surviving rows in that mode. Family.halfSize counts the rows by deleting two coordinates. The witness in HalfSupport.lean uses the zero word and a nonzero surviving word. The manuscript takes such a word of weight two. The earlier lower bound N + 2 remains available as Family.secondComponent in Other.lean and is used in Family.main.
+## Proof guide for Proposition 5.1 and Corollary 5.2
 
-CoreCheck.lean prints the key statements. Auxiliary results on trigonometric variation and on spectral identifiability remain available in Variation.lean, Gram.lean and Unique.lean. They are not claimed as additional contributions of this article.
+1. **Dimension and containment.** [HalfFamily.lean](./HalfFamily.lean) fixes bit $j$ to zero in the full parity code and gives every surviving row its own label in mode $j$. `Family.halfSize` counts the rows, `Family.halfDimension` computes the dimension of the image closure, and `Family.halfSub` places it in every $W_s$ with $s\ge N/2$. Combining these results with the upper bound for $W_{N-1}$ already proves `Family.plateau`.
+2. **Separation.** [Gram.lean](./Gram.lean) and [MaskedGram.lean](./MaskedGram.lean) give the polynomial minor identity on a chosen set of modes. [HalfWitness.lean](./HalfWitness.lean) and [HalfSupport.lean](./HalfSupport.lean) construct a tensor in $Y_j$ that violates the identities for the top component and every $Y_k$ with $k\ne j$. The code allows any nonzero surviving word for the second summand. The paper uses a word of weight two.
+3. **Maximality.** [StrictDimension.lean](./StrictDimension.lean) proves `Aff.equalOfInclusion` by adjoining a separating polynomial to an independent family. [Submaximal.lean](./Submaximal.lean) applies this result to show that each $Y_j$ is itself a component and that distinct modes give distinct components.
+
+The earlier bound $N+2$ remains available as `Family.secondComponent` in [Other.lean](./Other.lean) and is used by `Family.main`. For the stronger result, use `Family.submaximalComponents`. Corollary 4.3 separately computes $N+2$ for a fixed mixed pattern at the critical length $N-d+1$ when $d\ge4$.
 
 ## Scope
 
-This is a formalization of the indicated mathematical results. The cited equivalence of dimension conventions, the dictionary from exact geometric graph strata to the signed parametrizations, the density of the exact-pattern open set, and the complete wording of the orthogonal normal form are explained in the manuscript. The code proves the underlying critical label pattern, sharpness and its image dimension. No claim of textual formalization of every sentence or of literature priority is made. The rank example and the discussion of identifiability in Section 5 are outside the claimed formal results.
+Lean verifies the critical label pattern, sharpness and image dimension. The manuscript explains the translation to the geometric normal form, the correspondence with exact graph patterns and the density of the exact-pattern open set. The comparison with Krull dimension uses the reference cited in the paper. The rank example and the discussion of identifiability in Section 5 are outside the formal claims. Supporting spectral lemmas are available in [Gram.lean](./Gram.lean) and [Unique.lean](./Unique.lean).
