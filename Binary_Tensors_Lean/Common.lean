@@ -12,7 +12,7 @@ theorem total (m : ℕ) (x : Words m) : x ∈ allR m := by simp [allR]
 theorem noneMem (m : ℕ) : (none : Modes m) ∈ Dm m := by simp [Dm,Sharp.cols]
 theorem ok (m : ℕ) : (tab (parityCode (allR m))).Two (allR m) (Dm m) := by
   intro x hx y hy ne j
-  obtain ⟨i,hi,nji,_,b⟩ := Sharp.double univ false (allR m) (Subset.refl _) (by simp) x hx y hy ne j
+  obtain ⟨i,hi,nji,b⟩ := Sharp.double univ (allR m) (Subset.refl _) x hx y hy ne j
   exact ⟨i,hi,nji,rfl,b⟩
 def top (m : ℕ) := (tab (parityCode (allR m))).locus (allR m) (Dm m) (ok m)
 theorem topPrime (m : ℕ) : primeSet (top m) :=
@@ -27,14 +27,14 @@ def flipB (e b : Bool) : Bool := if e then !b else b
 def exc (e : Bool) (j : Modes m) : Bool := if j = none then e else false
 def sg (a : Bool) : ℤ := if a then -1 else 1
 theorem reindex (c : Code (Words m) (Modes m)) (h : (tab c).Two c.1 (Dm m))
-    (hr : c.1.Nonempty) (big : 2^m < c.1.card + m) (hm : 2 ≤ m) :
+    (hr : c.1.Nonempty) (big : c.1.card = 2^m) :
     ∃ e, ∀ x ∈ c.1, ∀ j, (tab c).b x j =
       flipB (exc e j) (Sharp.bit (pre (tab c) x) j) := by
   let t := tab c
   let a := tab (parityCode (allR m))
   have hn : (Dm m).Nonempty := ⟨_,noneMem m⟩
   have si := t.sameParity _ _ h hn (by rw [dimColumns,Nat.add_sub_cancel];exact big)
-  have sa := a.sameParity _ _ (ok m) hn (by rw [dimColumns,Nat.add_sub_cancel,size];omega)
+  have sa := a.sameParity _ _ (ok m) hn (by rw [dimColumns,Nat.add_sub_cancel,size])
   have head : ∀ x j, t.b x (some j) = Sharp.bit (pre t x) (some j) := by
     intro x j; simp [pre,Sharp.bit]
   have rel : ∀ x, t.parity (Dm m) x * sg (t.b x none) =

@@ -26,7 +26,7 @@ theorem forced (h : t.Two R D) (eq : 2*(R.card + (t.M R D).card) = 2^D.card + 2*
     obtain ⟨l,hl,np,nq,c⟩ := out
     refine ⟨l,hl,?_,?_⟩
     · rw [c.1]; exact mem_image_of_mem _ (mem_erase.mpr ⟨nq,hl⟩)
-    simp only [orient,t.ka,if_neg np]; exact Bool.eq_not_of_ne c.2
+    simp only [orient,t.ka,ite_eq_right np]; exact Bool.eq_not_of_ne c.2
   have := t.coverBound R D h _ _ cv
   have := card_erase_add_one hq
   have : ((D.erase q).image (t.a x)).card ≤ (D.erase q).card := card_image_le

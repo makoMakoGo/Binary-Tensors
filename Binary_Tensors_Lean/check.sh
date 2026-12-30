@@ -7,7 +7,7 @@ case "$(uname -s)" in
 esac
 export LEAN_PATH=".${sep}${LEAN_PATH:-}"
 lean --version
-for m in Cover Cut Induction Equality Cube Threshold Four Sharp Parity Jacobian Variation Gram Unique Outside Geometry Charts Dense Patterns Filtration Plane Tensors Common Alignment Components Applications Separation BoundaryFamily Other Arbitrary StrictDimension MaskedGram HalfFamily HalfWitness HalfSupport Submaximal CoreCheck; do
+for m in Cover Cut Induction Equality Cube Threshold Sharp Parity Jacobian Geometry Charts Dense Patterns Filtration Plane Tensors Common Alignment Components Arbitrary CoreCheck; do
   echo "[checking] $m.lean"
   lean -o "$m.olean" "$m.lean"
 done

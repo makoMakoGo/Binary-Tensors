@@ -60,7 +60,7 @@ theorem normTwo (h : t.Two R D) : (t.normTab R).Two R D := by
   obtain ⟨j,hj,hji,hc⟩ := h x hx y hy ne i
   have ha := t.active R hx hy hc
   refine ⟨j,hj,hji,?_,hc.2⟩
-  simp only [normTab, ←hc.1, if_pos ha]
+  simp only [normTab, ←hc.1, ite_eq_left ha]
 theorem normNorm : (t.normTab R).Norm R D := by
   intro x hx y hy j hj he hi
   have eq : t.a x j = t.a y j := congrArg Prod.fst he
@@ -71,7 +71,7 @@ theorem normNorm : (t.normTab R).Norm R D := by
     obtain ⟨v,hv,w,hw,hh⟩ := ha
     rw [t.ka] at hh
     refine ⟨v,hv,w,hw,?_⟩
-    simp only [normTab,t.ka,hh.1,hh.2.1,hh.2.2,if_pos hact,ne_eq,not_false_eq_true,and_self]
+    simp only [normTab,t.ka,hh.1,hh.2.1,hh.2.2,ite_eq_left hact,ne_eq,not_false_eq_true,and_self]
   · simpa [normTab,←eq,ha] using he
 theorem normBound (h : (t.normTab R).Bound R D) : t.Bound R D := by
   intro C o hc
@@ -115,7 +115,7 @@ theorem optimal (h : t.Two R D) (hn : t.Norm R D)
   have priv : ∀ a ∈ C, ∃ x ∈ R, ∀ j ∈ D, t.a x j ∈ C → t.b x j = o (t.a x j) → t.a x j = a := by
     intro a ha
     by_contra hh
-    push_neg at hh
+    push Not at hh
     have small : good (C.erase a) := by
       refine ⟨o,?_⟩
       intro x hx
@@ -149,7 +149,7 @@ theorem optimal (h : t.Two R D) (hn : t.Norm R D)
   obtain ⟨hj,x,hx,ea⟩ := t.get R D (sub ha)
   obtain ⟨y,hy,ne⟩ : ∃ y ∈ R, x ≠ y := by
     by_contra heq
-    push_neg at heq
+    push Not at heq
     have : R.card ≤ 1 := card_le_one.mpr (fun v hv w hw => (heq v hv).symm.trans (heq w hw))
     omega
   obtain ⟨j,hj',_,h1⟩ := h x hx y hy ne hd.choose
@@ -162,7 +162,7 @@ theorem optimal (h : t.Two R D) (hn : t.Norm R D)
   let B := insert (t.a x l) (C.erase a)
   have be : B.card = n := by
     unfold B
-    rw [card_insert_of_not_mem (fun e => fl (mem_erase.mp e).2),
+    rw [card_insert_of_notMem (fun e => fl (mem_erase.mp e).2),
       card_erase_add_one ha,he]
   have bg : good B := by
     refine ⟨fun b => if b=t.a x l then t.b x l else o b,?_⟩
@@ -175,7 +175,7 @@ theorem optimal (h : t.Two R D) (hn : t.Norm R D)
       subst z
       exact ⟨l,hl,mem_insert_self _ _,by simp⟩
     · exact ⟨p,hp,mem_insert_of_mem (mem_erase.mpr ⟨e,mc⟩),
-        by simp only [if_neg (show t.a z p ≠ t.a x l from fun e' => fl (e' ▸ mc))]; exact bb⟩
+        by simp only [ite_eq_right (show t.a z p ≠ t.a x l from fun e' => fl (e' ▸ mc))]; exact bb⟩
   have lt : (B.filter fun u => ¬t.act R u) ⊂ C.filter fun u => ¬t.act R u := by
     refine ⟨?_,fun s => ?_⟩
     · intro b hb

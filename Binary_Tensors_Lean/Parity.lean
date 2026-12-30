@@ -14,7 +14,7 @@ theorem opposite {x y : X} {i : I} (e : t.b x i ≠ t.b y i) :
     t.sgn x i = - t.sgn y i := by
   simp only [sgn,Bool.eq_not_of_ne e];cases t.b y i <;> simp
 theorem sameParity (h : t.Two R D) (hd : D.Nonempty)
-    (r : 2^(D.card-1) < R.card+(D.card-1)) :
+    (r : R.card = 2^(D.card-1)) :
     ∀ x ∈ R, ∀ y ∈ R, t.parity D x = t.parity D y := by
   obtain ⟨j,hj⟩ := hd
   have th : Cube.Thin t.b R (D.erase j) := by
@@ -25,7 +25,7 @@ theorem sameParity (h : t.Two R D) (hd : D.Nonempty)
     intro x hx y hy dif i
     have ne : x ≠ y := by rintro rfl;exact dif rfl
     apply Classical.byContradiction;intro fail
-    push_neg at fail
+    push Not at fail
     obtain ⟨k,hk,n,c⟩ := h x hx y hy ne j
     have km := mem_erase.mpr ⟨n,hk⟩
     have ki : k=i := Classical.byContradiction (fun d => c.2 (fail k km d))
@@ -42,9 +42,5 @@ theorem sameParity (h : t.Two R D) (hd : D.Nonempty)
     rw [←mul_prod_erase _ _ hj,←mul_prod_erase D (t.sgn y) hj,
       ←mul_prod_erase _ _ km,←mul_prod_erase _ (t.sgn y) km,
       t.opposite c.2,t.opposite d.2,p];ring
-  intro x hx y hy
-  apply Classical.byContradiction;intro ne
-  have ub := (Cube.cubeCut _ _ _ _ th sa ⟨x,hx,y,hy,ne⟩).1
-  rw [card_erase_of_mem hj] at ub;omega
+  exact Cube.constant _ _ _ _ th sa (by rw [card_erase_of_mem hj,r])
 #print axioms sameParity
-

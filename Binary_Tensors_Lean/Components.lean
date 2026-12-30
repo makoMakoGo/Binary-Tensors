@@ -12,8 +12,8 @@ theorem zunion (s : zcl S = S) (t : zcl T = T) : zcl (S ∪ T) = S ∪ T := by
   intro x hx
   by_contra h
   rw [←s,←t] at h
-  simp only [Set.mem_union,zcl,Set.mem_setOf_eq] at h
-  push_neg at h
+  simp only [Set.mem_union,zcl,Set.mem_ofPred_eq] at h
+  push Not at h
   obtain ⟨⟨p,hp,a⟩,q,hq,b⟩ := h
   apply mul_ne_zero a b
   rw [← map_mul]
@@ -25,8 +25,8 @@ theorem either (s : zcl S = S) (t : zcl T = T) (pr : primeSet Y)
     (inc : Y ⊆ S ∪ T) : Y ⊆ S ∨ Y ⊆ T := by
   by_contra h
   rw [← s,← t] at h
-  simp only [Set.subset_def,zcl,Set.mem_setOf_eq] at h
-  push_neg at h
+  simp only [Set.subset_def,zcl,Set.mem_ofPred_eq] at h
+  push Not at h
   obtain ⟨⟨x,hx,p,hp,a⟩,y,hy,q,hq,b⟩ := h
   have v : van Y (p*q) := by
     intro z hz;rcases inc hz with l|r
@@ -66,24 +66,24 @@ theorem inc {a b : ℕ} (e : a ≤ b) :
   apply mono;intro x hx
   obtain ⟨⟨c,hr,hc,h⟩,hp⟩ := Set.mem_iUnion.mp hx
   exact Set.mem_iUnion.mpr ⟨⟨c,hr,hc.trans e,h⟩,hp⟩
-theorem unionTop (hm : 2 ≤ m) {a : ℕ} (ha : 2^m ≤ a + m) (hN : a ≤ 2^m) :
-    W (Words m) (Dm m) (2^m) = top m ∪ W (Words m) (Dm m) a := by
-  apply Set.Subset.antisymm _ (Set.union_subset (topSub m) (inc hN))
-  have h : zcl (top m ∪ W (Words m) (Dm m) a) = top m ∪ W (Words m) (Dm m) a :=
+theorem unionTop (m : ℕ) :
+    W (Words m) (Dm m) (2^m) = top m ∪ W (Words m) (Dm m) (2^m-1) := by
+  apply Set.Subset.antisymm _ (Set.union_subset (topSub m) (inc (Nat.sub_le _ _)))
+  have h : zcl (top m ∪ W (Words m) (Dm m) (2^m-1)) = top m ∪ W (Words m) (Dm m) (2^m-1) :=
     zunion (zclosed _) (zclosed _)
   rw [←h]
   apply mono
   intro x hx
-  obtain ⟨⟨c,hr,_,hh⟩,hp⟩ := Set.mem_iUnion.mp hx
-  by_cases e : c.1.card ≤ a
+  obtain ⟨⟨c,hr,hc,hh⟩,hp⟩ := Set.mem_iUnion.mp hx
+  by_cases e : c.1.card ≤ 2^m-1
   · exact Or.inr (sub _ (Set.mem_iUnion.mpr ⟨⟨c,hr,e,hh⟩,hp⟩))
-  exact Or.inl (long c hh hr (by omega) hm hp)
+  exact Or.inl (long c hh hr (by omega) hp)
 theorem uniqueComponent (hm : 2 ≤ m) :
     let V := zcl (tensors (Words m) (Dm m) (2^m))
     component V (top m) ∧ ∀ Y, component V Y → lower Y (2^m+(m+1)) → Y = top m := by
   have pos : 0 < 2^m := by positivity
   dsimp only
-  rw [identification,unionTop hm (a:=2^m-1) (by omega) (by omega)]
+  rw [identification,unionTop m]
   exact uniqueMax (zclosed _) (zclosed _) (topPrime m) (topDimension hm)
     (dimensions m (2^m-1) hm (Or.inr (by omega))).1 (by omega)
 #print axioms topDimension

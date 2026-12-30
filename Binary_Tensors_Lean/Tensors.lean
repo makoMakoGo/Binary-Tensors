@@ -67,11 +67,11 @@ theorem decode (D : Finset I) (n : ℕ) : W X D n ⊆ zcl (tensors X D n) := by
   simp only [run,Jac.Frames.chart,map_sum,map_mul,map_prod,map_add,MvPolynomial.eval_C,
     MvPolynomial.eval_X]
   apply sum_congr rfl;intro r _
-  rw [show w r = p (.inl r) from dif_pos r.property]
+  rw [show w r = p (.inl r) from dite_eq_left r.property]
   congr 1
   apply prod_congr rfl; intro i _
   unfold u slope
-  rw [dif_pos ((tab c).mem _ _ r.2 i.2)]
+  rw [dite_eq_left ((tab c).mem _ _ r.2 i.2)]
   rfl
 
 theorem identification (D : Finset I) (n : ℕ) : zcl (tensors X D n) = W X D n :=

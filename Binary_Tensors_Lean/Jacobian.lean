@@ -1,6 +1,6 @@
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
@@ -36,11 +36,11 @@ def g (r : R) (i : I) := tensor fun j => if j=i then F.v r j else F.x r j
 theorem selfG (r : R) (i j : I) : F.g r i ⬝ᵥ F.g r j = if i=j then 1 else 0 := by
   unfold g; rw [inner]
   by_cases h : i=j
-  · subst j; simp only [if_pos rfl]
+  · subst j; rw [ite_eq_left rfl]
     apply prod_eq_one
     intro k _
     split <;> simp [F.vv,F.xx]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   apply prod_eq_zero (mem_univ i)
   simp [h,F.vx]
 theorem GU (r s : R) (i : I) : F.g r i ⬝ᵥ F.U s = 0 := by
@@ -53,7 +53,7 @@ theorem UU [Nonempty I] (r s : R) : F.U r ⬝ᵥ F.U s = if r=s then 1 else 0 :=
   unfold U; rw [inner]
   by_cases h : r=s
   · subst s; simp [F.xx]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   obtain ⟨k,_,_,z⟩ := F.two r s h (Classical.arbitrary I)
   exact prod_eq_zero (mem_univ k) z
 theorem link (r s : R) (i j : I) (h : F.label r j ≠ F.label s j) :
@@ -133,7 +133,7 @@ theorem trivialKernel [Nonempty I] {w : R → ℝ} (hw : MvPolynomial.eval w F.c
   simp only [differential,Pi.zero_apply,mul_zero,zero_smul,sum_const_zero,add_zero] at h
   funext r
   have q := congrArg (fun v => F.U r ⬝ᵥ v) h
-  dsimp only at q
+
   rw [dotSum,dotProduct_zero] at q
   simpa [dotProduct_smul,F.UU,smul_eq_mul,mul_ite] using q
 

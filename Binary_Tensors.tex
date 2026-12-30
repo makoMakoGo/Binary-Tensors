@@ -36,11 +36,7 @@
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\cl}[1]{\overline{#1}^{\,\mathrm{Zar}}}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\wt}{\operatorname{wt}}
 \newcommand{\im}{\operatorname{im}}
-\newcommand{\rank}{\operatorname{rank}}
-\newcommand{\diag}{\operatorname{diag}}
 \newcommand{\card}[1]{\lvert #1\rvert}
 \newcommand{\e}{\boldsymbol{e}}
 \newcommand{\X}{X_{\mathrm{even}}}
@@ -104,7 +100,7 @@ A \emph{two-orthogonal decomposition} of length $r$ is an expression
  \qquad x_{aj}\in S^1,\quad \lambda_a\in\R\setminus\{0\},
 \end{equation}
 such that $\langle x_{aj},x_{bj}\rangle=0$ for at least two indices
-$j$ whenever $a\ne b$. Here $[k]=\{1,\ldots,k\}$. We call the format \emph{binary}.
+$j$ whenever $a\ne b$. We call the format \emph{binary}.
 Deleting any one mode leaves $r$ mutually orthogonal unit products
 in a space of dimension $N$, so $r\le N$. Write $W_s$ for the real
 affine Zariski closure of tensors with such a decomposition of at most
@@ -207,18 +203,18 @@ of $W_{N-1}$.
 \section{Dimensions for fixed graphical descriptions}\label{sec:patterns}
 We use the real affine Zariski topology throughout. For a nonempty
 set $S\subseteq\R^k$ we write $\cl S$ for the common zero set of
-all real polynomials vanishing on $S$. We measure its dimension by
-the largest number of polynomial functions on $S$ that are algebraically
-independent over $\R$. For an irreducible closed set this is the
-transcendence degree of its function field and agrees with Krull
-dimension~\cite[Lemma~10.116.1]{Stacks}. For a finite union the
-dimension is the maximum of the dimensions. Indeed, if a given list
-of functions satisfies a nonzero polynomial relation on each member,
-the product of these relations is a nonzero relation on the union.
-Taking the Zariski closure preserves all polynomial relations.
+all real polynomials vanishing on $S$. Since passing to $\cl S$
+preserves all polynomial relations, we measure the dimension of
+$\cl S$ by the largest number of polynomial functions on $S$ that
+are algebraically independent over $\R$. For an irreducible closed
+set this is the transcendence degree of its function field and
+agrees with Krull dimension~\cite[Lemma~10.116.1]{Stacks}. For a
+finite union the dimension is the maximum of the dimensions: if a
+list of functions satisfies a nonzero polynomial relation on each
+member, the product of these relations vanishes on the union.
 
 \begin{definition}\label{def:valid}
-A \emph{valid binary graphical description} on $[r]=\{1,\ldots,r\}$ is a
+For $r\ge1$, a \emph{valid binary graphical description} on $[r]=\{1,\ldots,r\}$ is a
 tuple $G=(G_1,\ldots,G_d)$ of graphs on vertex set $[r]$ such that every
 connected component of each $G_j$ is complete bipartite (treating an
 isolated vertex as $K_{1,0}$) and every pair of distinct vertices in
@@ -297,7 +293,7 @@ At $t=0$, set $U_a=\bigotimes_{j=1}^d x_{aj}$ for $a\in[r]$, and for
 $i\in[d]$ let $g_{ai}$ be the tensor obtained from $U_a$ by replacing
 its mode-$i$ factor $x_{ai}$ with $Jx_{ai}$. Equip $V$ with the standard
 product inner product. Since $x_{aj}$ and $Jx_{aj}$ are orthonormal and
-distinct vertices $a,b\in[r]$ are orthogonal in at least two modes, the
+distinct summands $a,b\in[r]$ have orthogonal factors $x_{aj},x_{bj}$ in at least two modes, the
 tensors $\{U_a\}_{a=1}^r$ are orthonormal, the tensors $\{g_{ai}\}_{i=1}^d$
 are orthonormal for each fixed $a$, and $\langle g_{ai},U_b\rangle=0$
 for all $a,b\in[r]$ and $i\in[d]$ (when $a\ne b$, at least one of the
@@ -364,10 +360,10 @@ where the inner union and maximum range over all valid binary graphical
 descriptions $G=(G_1,\ldots,G_d)$ on $[r]$.
 \end{corollary}
 \begin{proof}
-Every tensor in $\im\Psi_G$ is a sum of at most $r$ pairwise
-two-orthogonal terms (vanishing coefficients or vectors merely drop
-summands, and additional orthogonalities preserve two-orthogonality), so
-$X_G\subseteq W_s$ whenever $r\le\min(s,N)$. Conversely, every nonzero
+For every valid $G$ on $[r]$ with $r\le\min(s,N)$, each tensor in
+$\Psi_G(U_G)$ admits a two-orthogonal decomposition of length $r\le s$,
+so $\Psi_G(U_G)\subseteq W_s$ and hence
+$X_G=\cl{\Psi_G(U_G)}\subseteq W_s$. Conversely, every nonzero
 two-orthogonal decomposition of length $r\le s$ satisfies $r\le N$ and
 lies in $\im\Psi_G\subseteq X_G$ for its graphical description $G$,
 while the zero tensor already lies in $X_G$ for $r=1$. Because only
@@ -461,33 +457,37 @@ If $r=1$, then $M=d$ and $\tau=1$, so~\eqref{eq:strong} reduces to
 $d\le2^{d-1}$, which holds for all $d\ge1$. This also covers $d=1$,
 where at most one row can exist. Assume now that $d,r\ge2$ and that
 \eqref{eq:strong} holds for all nonempty tables with $d-1$ columns.
-Each restricted table will thus contribute a term $2^{d-2}$.
+
+The strategy is to normalize one-sided symbols, fix a minimum cover
+$C$ with at least two active symbols, and split the rows across a
+chosen column~$j$ before deleting it. Combining the induction bounds
+on the two parts leaves a single error term that vanishes whenever
+some row $z$ on one side avoids enough shared symbols; if a
+distinguished row~$y$ fails to achieve this for every $j\ne i$, a
+count of the remaining active symbols forces the deletion of
+column~$i$ itself to succeed.
 
 \smallskip\noindent\emph{Step 1: Normalization and selection of a cover.}
 If some symbol occurs $s>1$ times with only one sign, replace its $s$
-occurrences by $s$ distinct singleton symbols. This preserves all
+occurrences by $s$ fresh singleton symbols. This preserves all
 conflicts, since none involved the one-sided symbol. Write $M',\tau'$
-for the new counts. If a minimum cover omits the symbol, the same
-choices still cover every row. Otherwise replace its one selection by
-the $s$ new signed entries. Their symbols are fresh, so the choices
-are compatible and cover exactly the same rows as the old selection.
-This gives a candidate cover, hence
+for the new counts. From any minimum cover of the original table,
+replacing the symbol (if selected) by the $s$ new signed entries
+produces a valid cover of the new table of size at most $\tau+s-1$.
+Hence $M'=M+s-1$ and $\tau'\le\tau+s-1$, so
 \[
- M'=M+s-1,\qquad \tau'\le\tau+s-1,\qquad
  r+M-\tau\le r+M'-\tau'.
 \]
-The new minimum need not equal the size of the candidate. The last
-inequality shows why an upper bound on the new minimum suffices:
-after all such splits it remains to prove~\eqref{eq:strong} for a
-normalized table in which every symbol either
-occurs with both signs---which we call \emph{active}---or occurs in a
-single row, which we call a \emph{singleton}. Note that the induction
-hypothesis applies to arbitrary restricted subtables without further
-normalization.
+Repeating this operation only increases $r+M-\tau$, so it suffices to
+prove~\eqref{eq:strong} for a normalized table in which every symbol
+either occurs with both signs---called \emph{active}---or occurs in a
+single row, called a \emph{singleton}. (The induction hypothesis,
+however, will apply directly to arbitrary nonempty $(d-1)$-column
+subtables, even if symbols become one-sided upon restriction.)
 
 We claim that there exists a minimum cover $C$ containing at least two
 active symbols. Indeed, because $r\ge2$ and the table is normalized, no
-single signed symbol covers all rows, so $h:=\card C=\tau\ge2$.
+single signed symbol covers all rows, so $\card C=\tau\ge2$.
 Moreover, every row conflicts with every other row in at least two
 columns and thus contains at least two active symbols. If a minimum
 cover $C$ uses fewer than two active symbols, it must select some
@@ -498,17 +498,19 @@ a minimum cover $C$ with at least two active symbols.
 
 Fix a distinguished active symbol used by $C$, say in column~$i$. By
 minimality of $C$, there exists a row $y$ covered exclusively by this
-selection. For each column $j\in[d]$, let $h_j$, $f_j$, and $u_j$ denote
-respectively the numbers of selected symbols (active or singleton),
-unselected active symbols, and unselected singletons in column~$j$, so
-that column~$j$ contains exactly $h_j+f_j+u_j$ symbols in total.
+selection. For each column $j\in[d]$, let $C_j$ be the set of selections
+of $C$ in column~$j$, and let $f_j$ and $u_j$ denote the numbers of
+unselected active symbols and unselected singletons in column~$j$. By
+minimality of $C$, every selection in $C$ occurs in the table, so
+column~$j$ contains $\card{C_j}+f_j+u_j$ distinct symbols.
 
 \smallskip\noindent\emph{Step 2: Deleting a column.}
-Fix a column $j\in[d]$ and construct two (possibly overlapping) row
-subsets $S_j,T_j$ as follows:\nopagebreak
+Fix a column $j\in[d]$ and construct two row subsets $S_j,T_j$ as
+follows, repeating unselected singletons on both sides so that the
+duplicated rows offset the lost singleton symbols:\nopagebreak
 \begin{itemize}
 \setlength{\itemsep}{2pt}
-\item For each selected symbol in column~$j$, place the rows bearing its
+\item For each symbol selected in $C_j$, place the rows bearing its
 selected sign in $S_j$ and those bearing its opposite sign in $T_j$.
 \item For each unselected active symbol in column~$j$, place one sign
 class in $S_j$ and the other in $T_j$; when $j\ne i$ and the symbol
@@ -519,9 +521,9 @@ symbol.
 in both $S_j$ and $T_j$.
 \end{itemize}
 Every symbol in column~$j$ places at least one row into $S_j$ (every
-selected symbol meets at least one row by minimality of $C$), so
+selection in $C_j$ meets at least one row by minimality of $C$), so
 $S_j\ne\emptyset$. For $j\ne i$, row $y$ is not covered by any selection
-in column~$j$, so $y\in T_j$ by construction and hence $T_j\ne\emptyset$.
+in $C_j$, so $y\in T_j$ by construction and hence $T_j\ne\emptyset$.
 For $j=i$, the opposite sign of the distinguished active symbol together
 with the $T_i$-sides of the $f_i$ unselected active symbols in column~$i$
 contribute pairwise disjoint nonempty subsets to $T_i$, giving
@@ -543,14 +545,14 @@ tables. Since the rows lying in $S_j\cap T_j$ are precisely the $u_j$
 unselected singletons of column~$j$, direct counting gives
 \begin{align}
  r_S+r_T&=r+u_j, \label{eq:rows}\\
- M_S+M_T&=M-h_j-f_j-u_j+\card{B_j}, \label{eq:syms}
+ M_S+M_T&=M-\card{C_j}-f_j-u_j+\card{B_j}, \label{eq:syms}
 \end{align}
 where a surviving symbol is counted once on each side in which it
 appears, even if it becomes one-sided upon restriction.
 
-No row of $T_j$ contains any selected signed symbol from column~$j$, so
-the remaining $h-h_j$ selections of $C$ cover $T_j$, yielding
-$\tau_T\le h-h_j$. Furthermore, for every $z\in T_j$,
+No row of $T_j$ contains any selection from $C_j$, so $C\setminus C_j$
+covers $T_j$, yielding $\tau_T\le\tau-\card{C_j}$. Furthermore, for
+every $z\in T_j$,
 \begin{equation}\label{eq:othercover}
  \tau_S\le\card{B_j(z)}.
 \end{equation}
@@ -568,12 +570,12 @@ $B_j(z)$, proving~\eqref{eq:othercover}.
 Summing the induction bounds for $S_j$ and $T_j$ and applying
 \eqref{eq:rows}--\eqref{eq:othercover} yields
 \[
- r+M-h_j-f_j+\card{B_j}\le 2^{d-1}+\tau_S+\tau_T
- \le 2^{d-1}+\card{B_j(z)}+h-h_j,
+ r+M-\card{C_j}-f_j+\card{B_j}\le 2^{d-1}+\tau_S+\tau_T
+ \le 2^{d-1}+\card{B_j(z)}+\tau-\card{C_j},
 \]
 or equivalently, for every $j\in[d]$ and every $z\in T_j$,
 \begin{equation}\label{eq:cut}
- r+M\le 2^{d-1}+h+f_j-\card{B_j\setminus B_j(z)}.
+ r+M\le 2^{d-1}+\tau+f_j-\card{B_j\setminus B_j(z)}.
 \end{equation}
 To finish the induction step, it suffices to find $j\in[d]$ and
 $z\in T_j$ such that $\card{B_j\setminus B_j(z)}\ge f_j$.
@@ -595,14 +597,18 @@ $B_j\setminus B_j(y)$. By~\eqref{eq:fail},
 \end{equation}
 
 Fix $\alpha\in P$ in column~$k$. Consider any two distinct rows of the
-normalized parent table containing $\alpha$. Such a pair exists by
+normalized parent table containing $\alpha$; such a pair exists by
 activity. A conflict in a column $\ell\notin\{k,i\}$ would separate the
-two rows across the $\ell$-cut and put $\alpha$ in $B_\ell$, contrary to
-the definition of $P$. Double conflict therefore forces $k\ne i$, and
-every such pair conflicts in both $k$ and $i$. Three occurrences would
-include two with the same sign in column~$k$, which is impossible.
-Thus $\alpha$ occurs exactly twice in the parent table, once on each
-side of the $i$-cut. In particular, $P\subseteq B_i$.
+two rows across the $\ell$-cut (since every active symbol in column~$\ell$
+has its two sign classes split between $S_\ell$ and $T_\ell$) and put
+$\alpha$ in $B_\ell$, contrary to the definition of $P$. Double conflict
+therefore forces $k\ne i$, and every such pair conflicts in both $k$
+and~$i$. Three occurrences would include two with the same sign in
+column~$k$, which is impossible. Thus $\alpha$ occurs in exactly two
+rows of the parent table, and because they conflict in column~$i$, one
+lies exclusively in $S_i$ and the other exclusively in $T_i$. In
+particular, $P\subseteq B_i$, and each $\alpha\in P$ occurs in exactly
+one row of $T_i$.
 
 Counting incidences first by rows and then by symbols gives
 \[
@@ -621,12 +627,15 @@ Substituting this inequality into~\eqref{eq:cut} at $(i,z)$ completes
 the induction.
 \end{proof}
 
-For instance, take $C=\{+a,+b,+c\}$ in Example~\ref{ex:overlap},
-with $i=1$ and $y=2$. Cutting column~1 gives $S_1=\{1,2\}$ and
-$T_1=\{3,4\}$. The common symbols are $b,c$. Reversing their signs
-in row~3 gives $-b,+c$, which cover rows~2 and~1 respectively.
-Cutting column~4 instead gives $S_4=T_4=[4]$. The four extra rows
-in~\eqref{eq:rows} cancel the four lost singletons in~\eqref{eq:syms}.
+\begin{remark}\label{rem:overlap}
+To illustrate Step~2 on Example~\ref{ex:overlap}, take
+$C=\{+a,+b,+c\}$, with $i=1$ and $y=2$. Cutting column~1 gives
+$S_1=\{1,2\}$ and $T_1=\{3,4\}$. The common symbols are $b,c$;
+reversing their signs in row~3 gives $-b,+c$, which cover rows~2 and~1
+respectively. Cutting column~4 instead gives $S_4=T_4=[4]$, where the
+four duplicated rows in~\eqref{eq:rows} cancel the four lost singletons
+in~\eqref{eq:syms}.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:graphs}]
 Passing to the associated signed table with $M=\sum_{j=1}^d c_j$,
@@ -689,12 +698,12 @@ interchange, so $A$ consists of all even words or all odd words.
 Exchanging the two classes in one mode if necessary gives $A=E$.
 
 The graph parametrization now uses a single pair of orthogonal
-axes in each mode. We may take the vectors $v_\ell$ to be unit
-vectors, absorbing their norms into the coefficients and replacing
-a zero vector by a unit vector after setting its affected coefficients
-to zero. Since $(v_\ell,Jv_\ell)$ is then an oriented orthonormal
-basis, this parametrization gives exactly~\eqref{eq:parity}, with zero terms
-allowed. Hence $X_G=\X$ for every pattern of length $N$, and
+axes in each mode. If any $v_\ell=0$, the resulting tensor is zero,
+which is already realized with unit vectors and all coefficients set
+to zero; otherwise we may normalize each $v_\ell$ to a unit vector
+and absorb the norms into the coefficients. Since $(v_\ell,Jv_\ell)$
+is then an oriented orthonormal basis, this parametrization gives
+exactly~\eqref{eq:parity}, with zero terms allowed. Hence $X_G=\X$ for every pattern of length $N$, and
 Corollary~\ref{cor:max} gives
 \[
                          W=\X\cup W_{N-1}.
@@ -714,13 +723,21 @@ component and that all other components have smaller dimension.
 \end{proof}
 
 \paragraph{Formal verification.}
-The supplement uses Lean~4.19.0~\cite{Lean4} and mathlib~v4.19.0~\cite{Mathlib}. It includes the fixed-pattern dimension calculation
-(\texttt{Binary.Tab.dimension}), the signed-table bound
-(\texttt{Binary.Tab.coverBound}) and the graph inequality with its
-equality case (\texttt{Binary.Conjecture413}). The dimension and
-component statements of Theorem~\ref{thm:dimensions} are included in
-\texttt{Family.main}. The supplement defines dimension by algebraic
-independence as in Section~\ref{sec:patterns}.
+The accompanying Lean~4.36.0~\cite{Lean4} formalization uses
+mathlib~v4.36.0~\cite{Mathlib}. The declaration \texttt{Family.main}
+proves both dimension formulas and the uniqueness of the component
+of largest dimension in Theorem~\ref{thm:dimensions}.
+The graph bound and its equality case (Theorem~\ref{thm:graphs})
+are proved in \texttt{Binary.Conjecture413}, using the signed-table
+bound of Lemma~\ref{lem:cover} (\texttt{Binary.Tab.coverBound}).
+
+Lean encodes the graphical descriptions of Section~\ref{sec:patterns}
+using labels and signs. In this model, \texttt{Binary.Tab.dimension}
+proves the dimension formula for a fixed pattern (Proposition~\ref{prop:rank}).
+\texttt{Family.maxFormula} derives the dimension of the union from
+an upper bound and a pattern attaining it (Corollary~\ref{cor:max}).
+Lean measures dimension by algebraic independence. The comparison
+with Krull dimension is external to the formalization.
 
 \ifx\AcknowledgmentsText\empty\else\section*{Acknowledgements}\AcknowledgmentsText\fi
 \ifx\FundingText\empty\else\section*{Funding}\FundingText\fi
@@ -730,7 +747,7 @@ independence as in Section~\ref{sec:patterns}.
 OpenAI ChatGPT (Codex, GPT-6) was used to explore and develop the
 covering argument and its tensor applications, to draft and revise the
 manuscript, and to write and debug the Lean formalization. The
-accompanying log records the kernel checks performed by Lean.
+accompanying log records the modules checked and the axioms used by the selected proofs.
 
 \begin{thebibliography}{99}
 \small\raggedright

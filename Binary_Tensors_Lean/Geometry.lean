@@ -73,7 +73,7 @@ theorem upperUnion {α : Type} [Fintype α] (S : α → Set (E ι)) {n : ℕ}
     intro i
     have e : ¬free (S i) g := fun he => b (h i g he)
     unfold free at e
-    push_neg at e
+    push Not at e
     exact e
   choose p hp pn using w
   apply ((prod_ne_zero_iff (s:=univ) (f:=p)).mpr (fun i _ => pn i))
@@ -87,7 +87,7 @@ theorem linearPoly [Fintype κ] (L : E κ →ₗ[ℝ] E ι) :
   refine ⟨fun i => ∑ j, X j * C (L (Pi.basisFun ℝ κ j) i),?_⟩
   funext x i
   have a := congrArg (fun y => L y i) ((Pi.basisFun ℝ κ).sum_repr x)
-  simp only [map_sum,map_smul,Pi.basisFun_repr,sum_apply,Pi.smul_apply,smul_eq_mul] at a
+  simp only [map_sum,map_smul,Pi.basisFun_repr,Finset.sum_apply,Pi.smul_apply,smul_eq_mul] at a
   simpa only [run,map_sum,map_mul,eval_C,eval_X] using a
 theorem lowerImage [Fintype ι] [Fintype κ] (f : κ → P ι) (x : E ι)
     (inj : ∀ v, fderiv ℝ (run f) x v = 0 → v=0) :
@@ -98,7 +98,7 @@ theorem lowerImage [Fintype ι] [Fintype κ] (f : κ → P ι) (x : E ι)
   let A := LinearMap.toContinuousLinearMap L
   have diff : ContDiff ℝ 1 (run f) :=
     contDiff_pi.mpr (fun i => (AnalyticOnNhd.eval_mvPolynomial (f i)).contDiff)
-  have der : HasStrictFDerivAt (run f) D x := diff.hasStrictFDerivAt le_rfl
+  have der : HasStrictFDerivAt (run f) D x := diff.hasStrictFDerivAt one_ne_zero
   have su : LinearMap.range (A.comp D).toLinearMap = ⊤ := by
     change LinearMap.range (L.comp D.toLinearMap) = ⊤
     rw [hl,LinearMap.range_id]

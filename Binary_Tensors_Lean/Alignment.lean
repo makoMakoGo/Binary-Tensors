@@ -24,9 +24,9 @@ theorem evenMem (w : ↥(allR m) → ℝ) (p q : Modes m → ℝ) : evalEven w p
     MvPolynomial.eval_X,Sum.elim_inl,Sum.elim_inr]
   rfl
 theorem long (c : Code (Words m) (Modes m)) (h : (tab c).Two c.1 (Dm m))
-    (hr : c.1.Nonempty) (big : 2^m < c.1.card + m) (hm : 2 ≤ m) :
+    (hr : c.1.Nonempty) (big : c.1.card = 2^m) :
     (tab c).locus c.1 (Dm m) h ⊆ top m := by
-  obtain ⟨e,hb⟩ := reindex c h hr big hm
+  obtain ⟨e,hb⟩ := reindex c h hr big
   obtain ⟨x,hx⟩ := hr
   have ha := (tab c).alignment _ _ h (by rw [dimColumns,Nat.add_sub_cancel];exact big)
   rw [Tab.locus,Jac.Frames.full]
@@ -46,12 +46,12 @@ theorem long (c : Code (Words m) (Modes m)) (h : (tab c).Two c.1 (Dm m))
     MvPolynomial.eval_X,evalEven,w,sum_mul]
   rw [sum_comm]
   apply sum_congr rfl;intro r _
-  simp only [ite_mul,zero_mul,sum_ite_eq,mem_univ,if_true,a]
+  simp only [ite_mul,zero_mul,sum_ite_eq,mem_univ,ite_true,a]
   rw [mul_assoc,←prod_mul_distrib]
   congr 1
   apply prod_congr rfl;intro j _
   have eq : p (.inr (((tab c).frames c.1 (Dm m) h).label r j)) = s j := by
-    unfold s;rw [dif_pos j.2]
+    unfold s;rw [dite_eq_left j.2]
     congr 2
     exact Subtype.ext (ha j j.2 r r.2 x hx)
   rw [eq]

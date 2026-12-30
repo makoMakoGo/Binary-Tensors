@@ -74,7 +74,7 @@ theorem finalCut (h : t.Two R D) (i : I) (hi : i ∈ D) (y : X)
     have d := card_sdiff_add_card_inter H (D.image (t.a y) ∪ Q)
     have m := (card_le_card (show H ∩ (D.image (t.a y) ∪ Q) ⊆ _ from inter_subset_right)).trans
       ((card_union_le _ _).trans (Nat.add_le_add card_image_le le_rfl))
-    dsimp only at cs
+
     rw [cf] at cs
     unfold P
     omega
@@ -160,7 +160,7 @@ theorem normStep (h : t.Two R D) (hn : t.Norm R D) (hr : 1 < R.card) (hd : D.Non
 theorem coverBound (h : t.Two R D) : t.Bound R D := by
   generalize he : D.card = n
   induction n using Nat.strong_induction_on generalizing A t R D with
-  | h n ih =>
+  | ind n ih =>
     by_cases hd : D.Nonempty
     · by_cases hr : 1 < R.card
       · apply t.normBound R D

@@ -52,7 +52,7 @@ $$
 
 ## Lean 验证与复现
 
-随附日志记录了 Lean 4.19.0 和 mathlib v4.19.0 下的全量检查。36 个模块全部通过，53 条 `#print axioms` 报告只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。下表列出主要入口，完整对照见 [Lean 补充材料](./Binary_Tensors_Lean/README.md#theorem-map)。
+随附日志记录了 Lean 4.36.0 和 mathlib v4.36.0 下的全量检查。21 个模块全部通过，27 条 `#print axioms` 报告只涉及 `propext`、`Classical.choice` 和 `Quot.sound`。下表列出主要入口，完整对照见 [Lean 补充材料](./Binary_Tensors_Lean/README.md#theorem-map)。
 
 | 论文结果 | Lean 入口 |
 | --- | --- |
@@ -60,8 +60,6 @@ $$
 | Theorem 1.2 · 图覆盖界与取等条件 | [`Binary.Conjecture413`](./Binary_Tensors_Lean/Equality.lean) |
 | Proposition 2.2、Corollary 2.3 · 模式维数与极大值公式 | [`Binary.Tab.dimension`](./Binary_Tensors_Lean/Patterns.lean) · [`Family.maxFormula`](./Binary_Tensors_Lean/Filtration.lean) |
 | Lemma 3.2 · 带符号表覆盖界 | [`Binary.Tab.coverBound`](./Binary_Tensors_Lean/Induction.lean) |
-
-Lean 补充材料还保留了对齐阈值、次高维分量和四阶维数等扩展结果。这些结果在补充材料中单独列出。
 
 如需复核，先按[复现说明](./Binary_Tensors_Lean/README.md#reproduction)校验补充材料，再从干净副本运行检查。编译论文可在两份源码的副本所在目录运行
 

@@ -49,7 +49,7 @@ theorem anchor {z : X} {i : I} (hz : z ∈ R) (hi : i ∈ D) (h : t.Two R D) :
   · subst x; exact ⟨i,hi,mem_image_of_mem _ hi,by simp [orient,t.ka]⟩
   obtain ⟨l,hl,n,c⟩ := h x hx z hz e i
   refine ⟨l,hl,c.1.symm ▸ mem_image_of_mem (t.a z) hl,?_⟩
-  simp only [orient,t.ka,if_neg n]
+  simp only [orient,t.ka,ite_eq_right n]
   exact Bool.eq_not_of_ne c.2
 theorem baseBound (h : t.Two R D) (hb : t.Bound R D) (hr : R.Nonempty) (hd : D.Nonempty) :
     2*(R.card+(t.M R D).card) ≤ 2^D.card+2*D.card := by
@@ -174,7 +174,7 @@ theorem rightSize {a : A} (m : a ∈ C) (act : t.act R a) :
   have ne : a ∉ t.part (t.free R D C) (t.k a) :=
     fun e => (mem_sdiff.mp (mem_filter.mp (mem_filter.mp e).1).1).2 m
   have := (card_le_card s).trans card_image_le
-  rwa [card_insert_of_not_mem ne] at this
+  rwa [card_insert_of_notMem ne] at this
 
 theorem separates {x y : X} {j : I} (hx : x ∈ R) (hy : y ∈ R) (c : t.clash x y j) :
     (x ∈ t.L R C o j ∧ y ∈ t.U R C o j) ∨

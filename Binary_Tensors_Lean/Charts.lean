@@ -1,5 +1,6 @@
 import Geometry
-import Variation
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 noncomputable section
 open Finset Aff MvPolynomial
 open scoped Classical
@@ -16,17 +17,17 @@ def line (z : I → Fin 2) (s : ℝ) :=
 theorem slopeDeriv (r : R) (z : I → Fin 2) (j : I) :
     HasDerivAt (F.slope a r z j) (a (F.label r j) * F.v r j (z j)) 0 := by
   have h := (hasDerivAt_id' (0:ℝ)).mul_const (a (F.label r j))
-  simpa only [slope,one_mul] using (h.mul_const (F.v r j (z j))).const_add (F.x r j (z j))
+  simpa only [slope,one_mul] using! (h.mul_const (F.v r j (z j))).const_add (F.x r j (z j))
 theorem slopeRow (r : R) (z : I → Fin 2) :
     HasDerivAt (fun s => ∏ j, F.slope a r z j s)
       (∑ i, a (F.label r i) * F.g r i z) 0 := by
-  have h := HasDerivAt.finset_prod (u:=univ) (fun i _ => F.slopeDeriv a r z i)
-  convert h using 1
+  have h := HasDerivAt.fun_finsetProd (u:=univ) (fun i _ => F.slopeDeriv a r z i)
+  convert! h using 1
   apply sum_congr rfl
   intro i _
   change a (F.label r i) * (∏ j, (if j=i then F.v r j else F.x r j) (z j)) = _
   rw [←mul_prod_erase univ _ (mem_univ i)]
-  simp only [if_pos rfl,if_true,smul_eq_mul]
+  simp only [ite_true,smul_eq_mul]
   have e : (∏ j ∈ univ.erase i, (if j=i then F.v r j else F.x r j) (z j)) =
       ∏ j ∈ univ.erase i, F.slope a r z j 0 := by
     apply prod_congr rfl; intro j hj; simp [slope,(mem_erase.mp hj).1]
@@ -34,11 +35,11 @@ theorem slopeRow (r : R) (z : I → Fin 2) :
 
 theorem lineDeriv (z : I → Fin 2) :
     HasDerivAt (F.line w u a z) (F.differential w u a z) 0 := by
-  have h := HasDerivAt.sum (u:=univ) (fun r _ =>
+  have h := HasDerivAt.fun_sum (u:=univ) (fun r _ =>
     ((hasDerivAt_const (0:ℝ) (w r)).add ((hasDerivAt_id' (0:ℝ)).mul_const (u r))).mul
       (F.slopeRow a r z))
-  convert h using 1
-  simp only [differential,Pi.add_apply,sum_apply,Pi.smul_apply,smul_eq_mul,zero_add,
+  convert! h using 1
+  simp only [differential,Pi.add_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,zero_add,
     one_mul,zero_mul,add_zero,sum_add_distrib]
   congr 1
   · apply sum_congr rfl;intro r _;simp [slope,U,tensor]
@@ -57,7 +58,7 @@ theorem jac [Nonempty I] (hw : eval w F.cert ≠ 0) (v : E (R ⊕ A))
     (hv : fderiv ℝ (run F.chart) (base w) v = 0) : v = 0 := by
   have diff : ContDiff ℝ 1 (run F.chart) :=
     contDiff_pi.mpr (fun i => (AnalyticOnNhd.eval_mvPolynomial (F.chart i)).contDiff)
-  have hd := (diff.differentiable le_rfl (base w)).hasFDerivAt
+  have hd := (diff.differentiable one_ne_zero (base w)).hasFDerivAt
   have he : F.differential w (v ∘ Sum.inl) (v ∘ Sum.inr) = 0 := by
     funext z
     have lin : HasDerivAt (fun s : ℝ => base w + s • v) v 0 := by

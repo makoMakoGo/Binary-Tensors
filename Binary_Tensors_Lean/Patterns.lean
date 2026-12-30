@@ -1,6 +1,6 @@
 import Dense
 import Sharp
-import Four
+import Mathlib.Tactic.FinCases
 open Finset Aff
 open scoped Classical
 noncomputable section

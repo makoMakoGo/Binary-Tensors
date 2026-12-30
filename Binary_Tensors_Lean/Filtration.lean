@@ -42,7 +42,7 @@ theorem realize (m n : ℕ) (pos : 1 ≤ n) (hn : n ≤ 2^m) :
   have rn : R.Nonempty := card_pos.mp (by omega)
   have dt : (tab (parityCode R)).Two R (Dm m) := by
     intro x hx y hy ne j
-    obtain ⟨i,hi,nji,_,b⟩ := Sharp.double U false R hr (by simp) x hx y hy ne j
+    obtain ⟨i,hi,nji,b⟩ := Sharp.double U R hr x hx y hy ne j
     exact ⟨i,hi,nji,rfl,b⟩
   refine ⟨⟨parityCode R,rn,cr.le,dt⟩,?_⟩
   change R.card + ((tab (parityCode R)).M R (Dm m)).card = _
