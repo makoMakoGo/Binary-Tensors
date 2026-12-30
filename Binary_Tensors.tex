@@ -109,11 +109,11 @@ this decomposition and may differ from ordinary tensor rank.
 
 The distinction between two-orthogonality and complete orthogonality
 is particularly pronounced in the binary format. In a completely
-orthogonal decomposition the factors of any two summands are
-orthogonal in every mode~\cite{Kolda}. The tensors admitting such a
-decomposition form a real algebraic variety~\cite{BDHR}. In our format
-there can be at most two completely orthogonal terms, whereas the
-bound $N$ for two-orthogonal terms is attained.
+orthogonal decomposition, the factors of any two summands are
+orthogonal in every mode~\cite{Kolda}, and the tensors admitting such
+a decomposition form a real algebraic variety~\cite{BDHR}. In
+$(\R^2)^{\otimes d}$ there can be at most two completely orthogonal
+terms, whereas the bound $N$ for two-orthogonal terms is attained.
 
 Indeed, let $\e_0,\e_1$ be the standard basis of $\R^2$ and put
 $\e_w=\e_{w_1}\otimes\cdots\otimes\e_{w_d}$ for $w\in\{0,1\}^d$.
@@ -127,12 +127,12 @@ gives a two-orthogonal decomposition after zero terms are discarded.
 Write $\X$ for the real Zariski closure of this family.
 
 The $N$ coefficients and $d$ rotations in~\eqref{eq:parity} account
-for the lower bound $\dim W\ge N+d$ of~\cite[Theorem~1.4]{RHST}.
-Here all factors in a given mode lie on the axes of a single
-orthonormal basis. Ribot~\cite[Theorem~1.6 and Remark~4.7]{Ribot}
+for the lower bound $\dim W\ge N+d$ of~\cite[Theorem~1.4]{RHST}. In
+this family, all factors in each mode lie on the axes of a single
+orthonormal basis; Ribot~\cite[Theorem~1.6 and Remark~4.7]{Ribot}
 computed the dimension of the variety of such \emph{basis-aligned}
-two-orthogonal tensors in arbitrary format. In the binary case the
-dimension is again $N+d$.
+two-orthogonal tensors in arbitrary format, obtaining $N+d$ in the
+binary case.
 
 What happens when the factors in a mode need not share a basis?
 For example, choose an orthonormal basis in each of the first $d-1$
@@ -154,10 +154,10 @@ The unique irreducible component of $W$ of dimension $N+d$ is $\X$.
 
 To see what limits this freedom, follow~\cite[Section~4]{RHST} and
 join summands $a,b$ in a graph $G_j$ when their factors in mode $j$
-are perpendicular. Along a path in $G_j$ the factor lines alternate
-between a line and its perpendicular. Hence each nontrivial component
-is complete bipartite. One angle specifies the lines in each component,
-including an isolated vertex. If
+are perpendicular. Along any path in $G_j$, the factor lines
+alternate between a line and its unique perpendicular, so each
+nontrivial component is complete bipartite and a single angle
+specifies the lines in each component (including an isolated vertex). If
 $c_j$ counts the components of $G_j$, the expected dimension of
 the family with this pattern is
 \[
@@ -186,19 +186,18 @@ $G_j$, including isolated vertices, then
 Equality holds if and only if $r=2^{d-1}$.
 \end{theorem}
 
-For $r<N$, Proposition~4.18 of~\cite{RHST} gives $c_j\le N-r$
-for each $j$. The distinction between the two bounds is already visible
-at $r=N-2$. The individual bounds allow two components in every
-mode. The strict inequality in~\eqref{eq:bound} allows a second
-component in at most one mode.
+For $r<N$, Proposition~4.18 of~\cite{RHST} gives the modewise bound
+$c_j\le N-r$ for each $j$. The gap between the two bounds is already
+visible at $r=N-2$: the modewise bounds permit two components in
+every mode, whereas the strict inequality in~\eqref{eq:bound} allows
+a second component in at most one.
 
-We prove the dimension formula for a fixed pattern in
-Section~\ref{sec:patterns}. Section~\ref{sec:cover} proves the
-component bound by tracking a cover of the rows of a signed table
-as columns are deleted. In Section~\ref{sec:geometry} we use the
-equality case to recover the even-weight support. This yields the
-conclusions of~\cite[Corollary~4.20]{RHST} and the exact dimension
-of $W_{N-1}$.
+Section~\ref{sec:patterns} establishes the dimension formula for
+every fixed pattern, and Section~\ref{sec:cover} proves the component
+bound by tracking a cover of the rows of a signed table as columns
+are deleted. Finally, Section~\ref{sec:geometry} uses the equality
+case to recover the even-weight support, yielding
+both~\cite[Corollary~4.20]{RHST} and the exact dimension of $W_{N-1}$.
 
 \section{Dimensions for fixed graphical descriptions}\label{sec:patterns}
 We use the real affine Zariski topology throughout. For a nonempty
@@ -278,9 +277,9 @@ ring, $X_G$ is irreducible and satisfies $\dim X_G\le r+M$.
 
 The upper bound counts the parameters in~\eqref{eq:chart}.
 To see that none is lost, we specialize all axes to the standard
-basis. Although this can introduce extra orthogonalities, the
-coefficients remain free. They allow us to test the angular
-variations one summand at a time.
+basis: although this may introduce extra orthogonalities, the
+coefficients remain free and allow us to test the angular variations
+one summand at a time.
 
 \begin{proposition}\label{prop:rank}
 For every valid binary graphical description $G=(G_1,\ldots,G_d)$ on
@@ -378,17 +377,18 @@ one dimension. It remains to bound their total across all patterns.
 
 \section{A cover bound for signed tables}\label{sec:cover}
 
-The graphs in Theorem~\ref{thm:graphs} give a bipartite covering of
+The graphs in Theorem~\ref{thm:graphs} form a bipartite covering of
 the complete multigraph with two edges between each pair of vertices.
-One measure of the size of a bipartite covering is its capacity,
-the sum of the orders of the covering graphs~\cite{Alon}. Here all
-$d$ graphs have the same $r$ vertices, so this sum is always $dr$.
-We need to count the components within the graphs.
+A standard measure of such a covering is its capacity, the sum of the
+orders of the covering graphs~\cite{Alon}; here all $d$ graphs share
+the same $r$ vertices, so the capacity is fixed at $dr$, and the
+nontrivial quantity is the number of connected components.
 
-Give each connected component of each graph a distinct symbol.
-In row $v$ and column $j$ write the symbol of the component of $v$
-in $G_j$, with a sign recording its color class. Either sign may
-be chosen for an isolated vertex.
+To encode these components, assign a distinct symbol to each
+connected component of each graph, and in row $v$ and column $j$
+record the symbol of the component containing $v$ in $G_j$ together
+with a sign indicating its color class (choosing either sign for an
+isolated vertex).
 
 The resulting \emph{signed table} has $r$ rows and $d$ columns, with
 disjoint symbol sets in distinct columns. Two entries in the same column
@@ -414,12 +414,13 @@ table). Every row $w\ne v$ conflicts with $v$ in at least one column
 outside column~$1$ and is therefore covered, while $v$ is covered in
 column~$1$.
 
-To use induction on $d$, we split the rows into two parts before
-deleting a column. Within each part every pair of rows must still
-conflict at least twice. The difficulty is that a surviving symbol
-may occur in both parts and hence be counted twice. The quantity
-$\tau$ lets us use this overlap: the signs in one row of either
-part yield a cover of the other using only shared symbols.
+To argue by induction on $d$, we split the rows into two parts before
+deleting a column, ensuring that every pair of rows within each part
+still conflicts at least twice. The difficulty is that a surviving
+symbol may appear in both parts and thus be counted twice; the
+parameter $\tau$ turns this overlap to our advantage, since the signs
+of a single row in one part yield a cover of the other using only
+shared symbols.
 
 \begin{example}\label{ex:overlap}
 Consider the following $4\times4$ signed table:
@@ -531,11 +532,12 @@ contribute pairwise disjoint nonempty subsets to $T_i$, giving
  \card{T_i}\ge f_i+1\ge1.
 \end{equation}
 
-Delete column~$j$ from both $S_j$ and $T_j$. Each restricted table
-inherits the surviving labels and signs without renaming or splitting
-symbols. Thus conflicts in surviving columns are unchanged. Because no two rows within
-$S_j$, and no two rows within $T_j$, conflicted in column~$j$, both
-restricted $(d-1)$-column tables satisfy the induction hypothesis. Let
+Delete column~$j$ from both $S_j$ and $T_j$, keeping the surviving
+symbols and signs unchanged (without renaming or splitting), so that
+conflicts in the surviving columns are preserved. Because no two rows
+within $S_j$, and no two rows within $T_j$, conflicted in column~$j$,
+both restricted $(d-1)$-column tables satisfy the induction
+hypothesis. Let
 $B_j$ be the set of symbols in the surviving columns $[d]\setminus\{j\}$
 that appear in both $S_j$ and $T_j$ (regardless of sign), and for
 $z\in T_j$ let $B_j(z)\subseteq B_j$ be the subset of symbols of $B_j$
@@ -655,21 +657,22 @@ $\tau=d$, these choices miss some row $w\ne v$. Row $w$ cannot conflict
 with $v$ outside $\{p,q\}$ and must therefore conflict with $v$ in both
 columns $p$ and $q$. In particular, every symbol in the table is active.
 
-Fix any column $j$. Split the rows according to their signs in
-column~$j$ and delete that column. Both parts are nonempty and both
-retain the double-conflict property. Moreover, every symbol in a
-column $p\ne j$ occurs in both parts. Indeed, for a row $v$ carrying
-the symbol, the row $w$ just obtained with $q=j$ carries the same
-symbol in column $p$ and lies in the opposite part.
+Now fix a column $j\in[d]$, partition the rows according to their
+signs in column~$j$, and delete that column. Both parts are nonempty
+(since every symbol is active) and retain the double-conflict
+property. Moreover, every symbol in a column $p\ne j$ occurs in both
+parts: for any row $v$ carrying that symbol, the row $w$ constructed
+above with $q=j$ carries the same symbol in column~$p$ and lies in
+the opposite part.
 
 Each part therefore has $M-c_j$ symbols and cover number at most
 $d-1$. Adding~\eqref{eq:strong} for the two parts gives
 \[
- r+2(M-c_j)\le 2^{d-1}+2(d-1).
+ r+2(M-c_j)\le 2^{d-1}+2(d-1),
 \]
-Subtracting $r+M=2^{d-1}+d$ yields $M-d\le 2(c_j-1)$.
-Summing over $j$ gives $d(M-d)\le2(M-d)$. Since $d\ge3$ and
-$M\ge d$, we obtain $M=d$ and $r=2^{d-1}$.
+and subtracting $r+M=2^{d-1}+d$ yields $M-d\le 2(c_j-1)$. Summing
+this inequality over all $j\in[d]$ gives $d(M-d)\le2(M-d)$; since
+$d\ge3$ and $M\ge d$, we conclude that $M=d$ and $r=2^{d-1}$.
 \end{proof}
 
 \section{The component of largest dimension}\label{sec:geometry}
@@ -689,13 +692,14 @@ classes and label the vertices by the resulting binary words.
 The set $A$ of these words has size $N$, since distinct vertices
 differ in at least two positions.
 
-View $A$ as a subset of the $d$-cube, whose edges join words that
-differ in one position. No edge has both endpoints in $A$.
-The $dN$ edges incident to $A$ already account for all the edges
-of the cube. Thus its complement also contains no adjacent words.
-Since the cube is connected, its bipartition is unique up to
-interchange, so $A$ consists of all even words or all odd words.
-Exchanging the two classes in one mode if necessary gives $A=E$.
+View $A$ as a subset of the $d$-cube, whose edges join words
+differing in a single position. Since no edge has both endpoints in
+$A$, the $dN$ edges incident to $A$ already account for all edges of
+the cube, so its complement contains no adjacent words either.
+Because the cube is connected, its bipartition is unique up to
+interchange; thus $A$ consists of all even-weight or all odd-weight
+words, and exchanging the two color classes in one mode if necessary
+gives $A=E$.
 
 The graph parametrization now uses a single pair of orthogonal
 axes in each mode. If any $v_\ell=0$, the resulting tensor is zero,
@@ -708,36 +712,38 @@ Corollary~\ref{cor:max} gives
 \[
                          W=\X\cup W_{N-1}.
 \]
-The even words themselves realize such a pattern, so
-Proposition~\ref{prop:rank} gives $\dim\X=N+d$.
-For $r<N$ the strict inequality in~\eqref{eq:bound} gives
-$\dim W_{N-1}\le N+d-1$. Deleting any one even word attains this
-bound. Indeed, in each position both digits occur $2^{d-2}\ge2$
-times among the even words, so all mode graphs remain connected.
-Proposition~\ref{prop:rank} gives dimension $(N-1)+d$ for this pattern.
+The even-weight words themselves realize such a pattern, so
+Proposition~\ref{prop:rank} yields $\dim\X=N+d$. For $r<N$, the
+strict inequality in~\eqref{eq:bound} gives $\dim W_{N-1}\le N+d-1$,
+and this bound is attained by deleting any single word from $E$: in
+each position both digits occur $2^{d-2}\ge2$ times among the
+even-weight words, so every mode graph remains connected and
+Proposition~\ref{prop:rank} gives dimension $(N-1)+d$.
 
-Finally, $\X$ is irreducible and its dimension exceeds that of
-$W_{N-1}$. Every irreducible closed subset of $W$ lies in one of
-the two sets in the displayed union. It follows that $\X$ is a
-component and that all other components have smaller dimension.
+Finally, $\X$ is irreducible and satisfies $\dim\X>\dim W_{N-1}$.
+Because every irreducible closed subset of $W=\X\cup W_{N-1}$ lies in
+one of the two sets, $\X$ is an irreducible component of $W$ and all
+other components have smaller dimension.
 \end{proof}
 
 \paragraph{Formal verification.}
-The accompanying Lean~4.36.0~\cite{Lean4} formalization uses
+The accompanying Lean~4.36.0~\cite{Lean4} formalization is built on
 mathlib~v4.36.0~\cite{Mathlib}. The declaration \texttt{Family.main}
-proves both dimension formulas and the uniqueness of the component
-of largest dimension in Theorem~\ref{thm:dimensions}.
-The graph bound and its equality case (Theorem~\ref{thm:graphs})
-are proved in \texttt{Binary.Conjecture413}, using the signed-table
-bound of Lemma~\ref{lem:cover} (\texttt{Binary.Tab.coverBound}).
+proves both dimension formulas and the uniqueness of the
+top-dimensional component in Theorem~\ref{thm:dimensions}, while
+\texttt{Binary.Conjecture413} establishes the graph bound and its
+equality case (Theorem~\ref{thm:graphs}) via the signed-table bound
+\texttt{Binary.Tab.coverBound} (Lemma~\ref{lem:cover}).
 
-Lean encodes the graphical descriptions of Section~\ref{sec:patterns}
-using labels and signs. In this model, \texttt{Binary.Tab.dimension}
-proves the dimension formula for a fixed pattern (Proposition~\ref{prop:rank}).
-\texttt{Family.maxFormula} derives the dimension of the union from
-an upper bound and a pattern attaining it (Corollary~\ref{cor:max}).
-Lean measures dimension by algebraic independence. The comparison
-with Krull dimension is external to the formalization.
+In the formalization, the graphical descriptions of
+Section~\ref{sec:patterns} are encoded by labels and signs; in this
+model, \texttt{Binary.Tab.dimension} proves the fixed-pattern
+dimension formula (Proposition~\ref{prop:rank}) and
+\texttt{Family.maxFormula} derives the dimension of the union from an
+upper bound and an attaining pattern (Corollary~\ref{cor:max}).
+Dimension is measured by algebraic independence as in
+Section~\ref{sec:patterns}, while the comparison with Krull dimension
+remains external to the formalization.
 
 \ifx\AcknowledgmentsText\empty\else\section*{Acknowledgements}\AcknowledgmentsText\fi
 \ifx\FundingText\empty\else\section*{Funding}\FundingText\fi
